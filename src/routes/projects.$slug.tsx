@@ -27,7 +27,7 @@ function ProjectDetailPage() {
         <div className="detail-tags"><span>{groupFor(project)}</span><span>Independent project</span>{project.repo && <span>Source available on GitHub</span>}</div>
       </section>
       <section className="detail-preview">
-        {project.screenshot ? <img src={project.screenshot} alt={project.name + " live application screenshot"} /> : <div className="detail-concept"><span>PROJECT CONCEPT PREVIEW</span><strong>{project.name}</strong><small>{project.category}</small></div>}
+        {project.screenshot ? <img src={project.screenshot} alt={project.name + " application screenshot"} /> : <div className="detail-concept"><span>PROJECT CONCEPT PREVIEW</span><strong>{project.name}</strong><small>{project.category}</small></div>}
       </section>
       <section className="detail-information">
         <div><p className="eyebrow">OVERVIEW</p><h2>What it is</h2><p>{project.details ?? project.description + " This project is part of an evolving independent software portfolio. Its current maturity is shown above; the source repository is the best place to inspect implementation progress."}</p></div>

@@ -61,7 +61,7 @@ function PortfolioPage() {
         <div className="project-list">
           {visibleProjects.map((project, index) => <article className={`project-row project-${project.accent} ${index % 2 === 1 ? "reverse" : ""}`} key={project.name} data-reveal>
             <div className="project-visual" aria-label={`Visual preview for ${project.name}`}>
-              {project.screenshot ? <img className="project-real-shot" src={project.screenshot} alt={project.name + " live application screenshot"} loading="lazy" /> : <div className="portfolio-shot">
+              {project.screenshot ? <img className="project-real-shot" src={project.screenshot} alt={project.name + " application screenshot"} loading="lazy" /> : <div className="portfolio-shot">
                 <div className="shot-toolbar"><span /><span /><span /><small>{project.name}</small></div>
                 <div className="shot-screen">
                   <div className="shot-sidebar"><b>{project.name.slice(0,1)}</b><i /><i /><i /><i /></div>
@@ -73,7 +73,7 @@ function PortfolioPage() {
                   </div>
                 </div>
               </div>}
-              <span className="shot-caption">{project.screenshot ? "LIVE APPLICATION" : "CONCEPT PREVIEW"} · {String(index + 1).padStart(2, "0")}</span>
+              <span className="shot-caption">{project.screenshot ? "APPLICATION SCREENSHOT" : "CONCEPT PREVIEW"} · {String(index + 1).padStart(2, "0")}</span>
             </div>
             <div className="project-copy">
               <div className="project-card-top"><span className="project-number">0{index + 1}</span><span className="status-pill"><i />{project.status}</span></div>
