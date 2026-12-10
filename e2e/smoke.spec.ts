@@ -15,7 +15,10 @@ test("portfolio search filters projects and displays the real screenshot", async
   await search.fill("Tenant Reply");
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toHaveCount(0);
-  await expect(page.getByRole("img", { name: "Tenant Reply live application screenshot" })).toHaveAttribute("src", "/screenshots/tenant-reply.png");
+  const screenshot = page.getByRole("img", { name: "Tenant Reply live application screenshot" });
+  await expect(screenshot).toHaveAttribute("src", "/screenshots/tenant-reply.png");
+  await screenshot.scrollIntoViewIfNeeded();
+  await expect.poll(() => screenshot.evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
   await expect(page.getByRole("link", { name: "Cloudflare Pages" })).toHaveAttribute("href", "https://tenant-reply.pages.dev/");
 });
 

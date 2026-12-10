@@ -29,7 +29,7 @@ This runs a production build, TypeScript checking, and Playwright end-to-end tes
 
 ## Deployment
 
-Cloudflare Pages builds with npm run build and publishes dist/client. The Pages Functions catch-all delegates page requests to the TanStack Start server bundle in dist/server, while static assets bypass the function. wrangler.toml enables the Node.js compatibility runtime required by the server bundle. The GitHub repository is the deployment source of truth; do not commit credentials or local environment files.
+Cloudflare Pages builds with npm run build and publishes dist/client. The build first generates the TanStack Start server bundle, then prerenders the home page, project details, PDF page, foundations page, legal workbench, and a 404 page to static HTML. This portfolio is intentionally static at the edge; browser-side search and category filtering hydrate on the client. wrangler.toml declares the Pages output directory. The GitHub repository is the deployment source of truth; do not commit credentials or local environment files.
 
 ## Project catalog
 

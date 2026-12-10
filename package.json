@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node --experimental-strip-types scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "vite build && tsc --noEmit",
+    "typecheck": "npm run build && tsc --noEmit",
     "test:e2e": "playwright test",
     "verify": "npm run typecheck && npm run test:e2e"
   },
