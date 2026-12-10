@@ -1,0 +1,101 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { projects, groupFor, slugFor } from "../data/projects";
+
+export const Route = createFileRoute("/")({ component: PortfolioPage });
+
+
+function PortfolioPage() {
+  const [activeGroup, setActiveGroup] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
+  const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
+  const visibleProjects = useMemo(() => projects.filter((project) => {
+    const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
+    const query = searchTerm.trim().toLowerCase();
+    const matchesSearch = !query || [project.name, project.category, project.description].join(" ").toLowerCase().includes(query);
+    return matchesGroup && matchesSearch;
+  }), [activeGroup, searchTerm]);
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <main className="portfolio">
+      <header className="topbar">
+        <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
+        <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a className="nav-contact" href="#contact">Get in touch <span>↗</span></a></nav>
+      </header>
+      <section className="hero" id="top">
+        <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
+        <div className="hero-copy" data-reveal>
+          <p className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT BUILDER · DIGITAL PRODUCTS</p>
+          <h1>Ideas made<br /><span>real.</span></h1>
+          <p className="hero-intro">A growing portfolio of software, tools, and experiments—built to make complicated things feel simple.</p>
+          <a className="text-link" href="#work">Explore the projects <span>↓</span></a>
+        </div>
+        <div className="hero-art" aria-hidden="true"><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">BUILD · CREATE · REFINE</div></div><div className="float-chip chip-one">✳ &nbsp; {projects.length} selected projects</div><div className="float-chip chip-two">⌘ &nbsp; Built independently</div></div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 — {String(projects.length).padStart(2, "0")}</span></div>
+      </section>
+      <section className="work-section" id="work">
+        <div className="section-heading" data-reveal><div><p className="eyebrow">THE WORKBENCH</p><h2>Selected projects<span>.</span></h2></div><p className="section-note">A curated selection from the public project archive.<br />Live links were checked for an HTTP response.</p></div>
+        <div className="project-filters" aria-label="Filter projects">
+          <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search projects" aria-label="Search projects" /></label>
+          <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => setActiveGroup(group)}>{group}</button>)}</div>
+          <p className="result-count">Showing {visibleProjects.length} of {projects.length} projects</p>
+        </div>
+        <div className="project-list">
+          {visibleProjects.map((project, index) => <article className={`project-row project-${project.accent} ${index % 2 === 1 ? "reverse" : ""}`} key={project.name} data-reveal>
+            <div className="project-visual" aria-label={`Visual preview for ${project.name}`}>
+              {project.screenshot ? <img className="project-real-shot" src={project.screenshot} alt={project.name + " live application screenshot"} loading="lazy" /> : <div className="portfolio-shot">
+                <div className="shot-toolbar"><span /><span /><span /><small>{project.name}</small></div>
+                <div className="shot-screen">
+                  <div className="shot-sidebar"><b>{project.name.slice(0,1)}</b><i /><i /><i /><i /></div>
+                  <div className="shot-main">
+                    <div className="shot-kicker">{project.category}</div>
+                    <div className="shot-heading">{project.name}</div>
+                    <div className="shot-metrics"><i /><i /><i /></div>
+                    <div className="shot-content"><div className="shot-panel"><i /><i /><i /><i /></div><div className="shot-panel shot-panel-chart"><b /><b /><b /><b /><b /><b /></div></div>
+                  </div>
+                </div>
+              </div>}
+              <span className="shot-caption">{project.screenshot ? "LIVE APPLICATION" : "CONCEPT PREVIEW"} · {String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <div className="project-copy">
+              <div className="project-card-top"><span className="project-number">0{index + 1}</span><span className="status-pill"><i />{project.status}</span></div>
+              <p className="eyebrow">{project.category}</p>
+              <h3>{project.name}<span>.</span></h3>
+              <p className="project-description">{project.description}</p>
+              <details className="project-details"><summary>Project details</summary><p>{project.details ?? (project.description + " This repository is part of an evolving independent software portfolio. Its current maturity is shown above; the source repository is the best place to inspect implementation progress.")}</p><span className="detail-category">{groupFor(project)}</span></details>
+              <div className="project-links">
+                <a href={"/projects/" + slugFor(project)} className="project-detail-link">Details <span>↗</span></a>
+                {project.repo ? <a href={`https://github.com/mycomind4-arch/${project.repo}`} target="_blank" rel="noreferrer">GitHub <span>↗</span></a> : null}
+                {project.deployment ? <a href={project.deployment} target="_blank" rel="noreferrer">{project.deploymentLabel ?? "Live deployment"} <span>↗</span></a> : null}
+                {project.deployments?.map((deployment) => <a key={deployment.url} href={deployment.url} target="_blank" rel="noreferrer">{deployment.label} <span>↗</span></a>)}
+                {!project.deployment && !project.deployments?.length ? <span className="coming-soon">No verified public demo link</span> : null}
+              </div>
+            </div>
+          </article>)}
+          {visibleProjects.length === 0 && <p className="empty-results">No projects match that search. Try another term or choose All.</p>}
+        </div>
+      </section>
+      <section className="about-section" id="about" data-reveal><div><p className="eyebrow">THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div><p>This is a living portfolio of independent software projects, spanning AI development tools, document workflows, public-interest research, and creative software. Public repositories are linked directly. Live demo links are shown only for deployments that returned a successful HTTP response during the latest check. Some projects are experimental or works in progress; the status labels are intentional, not claims of completion.</p></section>
+      <section className="contact-section" id="contact" data-reveal><div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something<br /><span>useful.</span></h2></div><div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div></section>
+      <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a><span>AN INDEPENDENT DIGITAL WORKSHOP</span><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></footer>
+    </main>
+  );
+}
