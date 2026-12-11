@@ -16,7 +16,7 @@ export default defineConfig({
     ...(process.env.CI ? {} : { channel: "chrome" }),
   },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --strictPort",
+    command: "npm run preview -- --host 127.0.0.1 --port 4188 --strictPort",
     url: "http://127.0.0.1:4188",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

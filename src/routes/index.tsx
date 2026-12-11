@@ -13,6 +13,9 @@ function PortfolioPage() {
   const [paletteIndex, setPaletteIndex] = useState(0);
   const paletteInput = useRef<HTMLInputElement>(null);
   const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
+  const featuredProjects = projects.slice(0, 3);
+  const liveProjects = projects.filter((project) => /LIVE/.test(project.status)).length;
+  const screenshotProjects = projects.filter((project) => Boolean(project.screenshot)).length;
   const visibleProjects = useMemo(() => projects.filter((project) => {
     const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
     const query = searchTerm.trim().toLowerCase();
@@ -91,23 +94,40 @@ function PortfolioPage() {
         <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
         <div className="hero-copy" data-reveal>
           <p className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT BUILDER · DIGITAL PRODUCTS</p>
-          <h1>Ideas made<br /><span>real.</span></h1>
-          <p className="hero-intro">A growing portfolio of software, tools, and experiments—built to make complicated things feel simple.</p>
-          <a className="text-link" href="#work">Explore the projects <span>↓</span></a>
+          <h1>Build beyond<br /><span>the obvious.</span></h1>
+          <p className="hero-intro">An independent digital workshop. {projects.length} projects across AI, software, research, documents, and creative technology — connected by curiosity and built to solve real problems.</p>
+          <div className="hero-actions"><a className="text-link" href="#featured">Explore the universe <span>↓</span></a><a className="hero-secondary-link" href="#work">View all projects <span>↗</span></a></div>
+          <div className="hero-proof"><span><i /> INDEPENDENTLY BUILT</span><span>HUMBOLDT COUNTY · CALIFORNIA</span></div>
         </div>
         <div className="hero-art" aria-label="Explore portfolio categories">
           <div className="orbit orbit-a" /><div className="orbit orbit-b" />
-          <div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">BUILD · CREATE · REFINE</div></div>
+          <div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">A DIGITAL WORKSHOP</div><div className="glass-coordinate">40° 52' N&nbsp; / &nbsp;124° 05' W</div></div>
           <button className="orbit-node node-one" type="button" onClick={() => { setActiveGroup("AI & Developer Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>AI & Dev</button>
           <button className="orbit-node node-two" type="button" onClick={() => { setActiveGroup("Documents & Legal"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Documents</button>
           <button className="orbit-node node-three" type="button" onClick={() => { setActiveGroup("Finance & Research"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Research</button>
           <button className="orbit-node node-four" type="button" onClick={() => { setActiveGroup("Creative Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Creative</button>
-          <div className="float-chip chip-one">✳ &nbsp; {projects.length} selected projects</div><div className="float-chip chip-two">⌘ &nbsp; Built independently</div>
+          <div className="float-chip chip-one"><i className="live-pulse" /> &nbsp; {projects.length} PROJECTS IN ORBIT</div><div className="float-chip chip-two">✳ &nbsp; ONE INDEPENDENT WORKSHOP</div>
         </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 — {String(projects.length).padStart(2, "0")}</span></div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE THE WORK</span><span>EST. IN CURIOSITY · 2026</span></div>
+      </section>
+      <section className="portfolio-signal" aria-label="Portfolio at a glance">
+        <div><strong>{projects.length.toString().padStart(2, "0")}</strong><span>PROJECTS & EXPERIMENTS</span></div>
+        <div><strong>{liveProjects.toString().padStart(2, "0")}</strong><span>LISTED WITH LIVE DEPLOYMENTS</span></div>
+        <div><strong>{screenshotProjects.toString().padStart(2, "0")}</strong><span>REAL PROJECT SCREENSHOTS</span></div>
+        <div className="signal-note"><i /> A WORKSHOP THAT KEEPS EVOLVING</div>
+      </section>
+      <section className="featured-section" id="featured">
+        <div className="featured-heading" data-reveal><div><p className="eyebrow">FIRST LOOK · THE FLAGSHIP WORK</p><h2>Worlds in<br /><span>progress.</span></h2></div><p>Not just concepts. A growing collection of real applications, local systems, and experiments — each with its own story.</p></div>
+        <div className="featured-grid">
+          {featuredProjects.map((project, index) => <a className={`featured-card featured-card-${index + 1}`} href={`/projects/${slugFor(project)}`} key={project.name} data-reveal>
+            <div className="featured-image">{project.screenshot ? <img src={project.screenshot} alt={`${project.name} application`} loading="lazy" /> : null}<span className="featured-index">0{index + 1} / 03</span><span className="featured-open">↗</span></div>
+            <div className="featured-meta"><span>{project.category}</span><span>{project.status}</span></div>
+            <h3>{project.name}<span>.</span></h3><p>{project.description}</p><span className="featured-explore">EXPLORE PROJECT <b>↗</b></span>
+          </a>)}
+        </div>
       </section>
       <section className="work-section" id="work">
-        <div className="section-heading" data-reveal><div><p className="eyebrow">THE WORKBENCH</p><h2>Selected projects<span>.</span></h2></div><p className="section-note">A curated selection from the public project archive.<br />Live links were checked for an HTTP response.</p></div>
+        <div className="section-heading" data-reveal><div><p className="eyebrow">THE FULL COLLECTION</p><h2>Explore the archive<span>.</span></h2></div><p className="section-note">Every project has a place here — from deployed products to local experiments.<br />Status labels distinguish live work from prototypes.</p></div>
         <div className="project-filters" aria-label="Filter projects">
           <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search projects" aria-label="Search projects" /></label>
           <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => setActiveGroup(group)}>{group}</button>)}</div>
