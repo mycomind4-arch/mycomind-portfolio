@@ -68,3 +68,23 @@ test("legal workbench connects document, evidence, workflow and legal UI package
   await expect(page.getByText("Fictional notice excerpt")).toBeVisible();
   await expect(page.getByText("Python companion", { exact: false })).toBeVisible();
 });
+
+test("command navigation opens projects by keyboard and rail remains usable on mobile", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready", "true");
+  await page.keyboard.press("/");
+  const search = page.getByRole("textbox", { name: "Search navigation" });
+  await expect(search).toBeFocused();
+  await search.fill("MycoMind XX1");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/projects\/mycomind-xx1$/);
+  await expect(page.getByRole("heading", { name: "MycoMind XX1." })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
+  await page.getByRole("button", { name: "Open command navigation" }).click();
+  await expect(page.getByRole("dialog", { name: "MYCOMIND NAVIGATION" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

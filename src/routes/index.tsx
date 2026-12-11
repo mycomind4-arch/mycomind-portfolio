@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, groupFor, slugFor } from "../data/projects";
 
 export const Route = createFileRoute("/")({ component: PortfolioPage });
@@ -8,6 +8,10 @@ export const Route = createFileRoute("/")({ component: PortfolioPage });
 function PortfolioPage() {
   const [activeGroup, setActiveGroup] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteQuery, setPaletteQuery] = useState("");
+  const [paletteIndex, setPaletteIndex] = useState(0);
+  const paletteInput = useRef<HTMLInputElement>(null);
   const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
   const visibleProjects = useMemo(() => projects.filter((project) => {
     const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
@@ -15,6 +19,41 @@ function PortfolioPage() {
     const matchesSearch = !query || [project.name, project.category, project.description].join(" ").toLowerCase().includes(query);
     return matchesGroup && matchesSearch;
   }), [activeGroup, searchTerm]);
+
+  const paletteItems = useMemo(() => {
+    const base: { label: string; detail: string; target?: string; href?: string; action?: () => void }[] = [
+      { label: "All projects", detail: "Browse the complete portfolio", target: "work", action: () => { setActiveGroup("All"); setSearchTerm(""); } },
+      { label: "About the workshop", detail: "How the projects are built", target: "about" },
+      { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
+      { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
+      ...groups.slice(1).map((group) => ({ label: group, detail: `Explore ${group.toLowerCase()}`, target: "work", action: () => { setActiveGroup(group); setSearchTerm(""); } })),
+      ...projects.map((project) => ({ label: project.name, detail: `${groupFor(project)} · ${project.status}`, target: "work", href: `/projects/${slugFor(project)}` }))
+    ];
+    const query = paletteQuery.trim().toLowerCase();
+    return query ? base.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query)) : base;
+  }, [groups, paletteQuery]);
+
+  useEffect(() => {
+    if (!paletteOpen) return;
+    setPaletteIndex(0);
+    const timer = window.setTimeout(() => paletteInput.current?.focus(), 20);
+    return () => window.clearTimeout(timer);
+  }, [paletteOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = !!target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault(); setPaletteOpen((open) => !open); return;
+      }
+      if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault(); setPaletteOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -38,8 +77,16 @@ function PortfolioPage() {
     <main className="portfolio">
       <header className="topbar">
         <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
-        <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a className="nav-contact" href="#contact">Get in touch <span>↗</span></a></nav>
+        <nav className="topbar-actions" aria-label="Quick navigation"><a href="#work">Projects</a><button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Jump to… <kbd>⌘ K</kbd></button></nav>
       </header>
+      <nav className="nav-rail" aria-label="Portfolio sections">
+        <a href="#top" aria-label="Home"><span>✳</span><b>Home</b></a>
+        <a href="#work" aria-label="Projects"><span>▦</span><b>Projects</b></a>
+        <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
+        <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
+        <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
+        <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command navigation"><span>⌕</span><b>Search</b></button>
+      </nav>
       <section className="hero" id="top">
         <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
         <div className="hero-copy" data-reveal>
@@ -48,7 +95,15 @@ function PortfolioPage() {
           <p className="hero-intro">A growing portfolio of software, tools, and experiments—built to make complicated things feel simple.</p>
           <a className="text-link" href="#work">Explore the projects <span>↓</span></a>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">BUILD · CREATE · REFINE</div></div><div className="float-chip chip-one">✳ &nbsp; {projects.length} selected projects</div><div className="float-chip chip-two">⌘ &nbsp; Built independently</div></div>
+        <div className="hero-art" aria-label="Explore portfolio categories">
+          <div className="orbit orbit-a" /><div className="orbit orbit-b" />
+          <div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">BUILD · CREATE · REFINE</div></div>
+          <button className="orbit-node node-one" type="button" onClick={() => { setActiveGroup("AI & Developer Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>AI & Dev</button>
+          <button className="orbit-node node-two" type="button" onClick={() => { setActiveGroup("Documents & Legal"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Documents</button>
+          <button className="orbit-node node-three" type="button" onClick={() => { setActiveGroup("Finance & Research"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Research</button>
+          <button className="orbit-node node-four" type="button" onClick={() => { setActiveGroup("Creative Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Creative</button>
+          <div className="float-chip chip-one">✳ &nbsp; {projects.length} selected projects</div><div className="float-chip chip-two">⌘ &nbsp; Built independently</div>
+        </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 — {String(projects.length).padStart(2, "0")}</span></div>
       </section>
       <section className="work-section" id="work">
@@ -109,6 +164,23 @@ function PortfolioPage() {
       </section>
       <section className="contact-section" id="contact" data-reveal><div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something<br /><span>useful.</span></h2></div><div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div></section>
       <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a><span>AN INDEPENDENT DIGITAL WORKSHOP</span><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></footer>
+      {paletteOpen && <div className="command-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setPaletteOpen(false); }}>
+        <section className="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
+          <div className="command-heading"><span id="command-title">MYCOMIND NAVIGATION</span><button type="button" onClick={() => setPaletteOpen(false)} aria-label="Close navigation">Esc</button></div>
+          <label className="command-search"><span>⌕</span><input ref={paletteInput} value={paletteQuery} onChange={(event) => { setPaletteQuery(event.target.value); setPaletteIndex(0); }} placeholder="Search projects, categories, and pages…" aria-label="Search navigation" onKeyDown={(event) => {
+            if (event.key === "Escape") { setPaletteOpen(false); }
+            if (event.key === "ArrowDown") { event.preventDefault(); setPaletteIndex((index) => Math.min(index + 1, paletteItems.length - 1)); }
+            if (event.key === "ArrowUp") { event.preventDefault(); setPaletteIndex((index) => Math.max(index - 1, 0)); }
+            if (event.key === "Enter" && paletteItems[paletteIndex]) { event.preventDefault(); const item = paletteItems[paletteIndex]; item.action?.(); if (item.href) window.location.href = item.href; else if (item.target) document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth" }); setPaletteOpen(false); setPaletteQuery(""); }
+          }} />
+          </label>
+          <div className="command-results" role="listbox" aria-label="Navigation results">
+            {paletteItems.map((item, index) => <button type="button" role="option" aria-selected={paletteIndex === index} className={paletteIndex === index ? "selected" : ""} key={`${item.label}-${index}`} onMouseEnter={() => setPaletteIndex(index)} onClick={() => { item.action?.(); if (item.href) window.location.href = item.href; else if (item.target) document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth" }); setPaletteOpen(false); setPaletteQuery(""); }}><span><strong>{item.label}</strong><small>{item.detail}</small></span><i>{item.href?.startsWith("http") ? "↗" : "↵"}</i></button>)}
+            {paletteItems.length === 0 && <p className="command-empty">No matches. Try a project name or category.</p>}
+          </div>
+          <div className="command-footer"><span>↑ ↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+        </section>
+      </div>}
     </main>
   );
 }
