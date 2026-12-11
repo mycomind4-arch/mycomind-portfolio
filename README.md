@@ -1,11 +1,12 @@
 # MycoMind Portfolio
 
-A responsive portfolio for independent software projects built under the MycoMind workspace. The site uses a screenshot-and-description row for each project, with live deployment links, project details, category filters, and search.
+A responsive, dark editorial portfolio for independent software projects built under the MycoMind workspace. The home page opens with an interactive sector atlas and a visual project archive, while individual project pages preserve detailed context and verified links.
 
 ## Features
 
-- Screenshot on one side and project description, status, and links on the other.
-- Search and category filters across the project catalog.
+- Interactive project atlas with selectable sectors, live project counts, and a category-driven archive.
+- Visual project gallery with real screenshots, project details, source links, and live deployment links where verified.
+- Search and category filters across the full project catalog; command navigation opens with Cmd/Ctrl+K or `/`.
 - Individual project detail pages.
 - Screenshots captured from deployed applications where available.
 - Direct links to verified Cloudflare Pages and Worker deployments.

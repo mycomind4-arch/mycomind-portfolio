@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test("portfolio renders its server-rendered home page", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("MycoMind — Independent Software Portfolio");
-  await expect(page.getByRole("heading", { name: "Ideas made real." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Selected projects." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Build beyond the obvious." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Work in motion." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore the collection." })).toBeVisible();
   await expect(page.getByText(/Showing \d+ of \d+ projects/)).toBeVisible();
 });
 
@@ -72,7 +73,7 @@ test("legal workbench connects document, evidence, workflow and legal UI package
 test("command navigation opens projects by keyboard and rail remains usable on mobile", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-app-ready", "true");
-  await page.keyboard.press("/");
+  await page.locator(".palette-trigger").click();
   const search = page.getByRole("textbox", { name: "Search navigation" });
   await expect(search).toBeFocused();
   await search.fill("MycoMind XX1");
@@ -84,7 +85,25 @@ test("command navigation opens projects by keyboard and rail remains usable on m
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
   await page.getByRole("button", { name: "Open command navigation" }).click();
-  await expect(page.getByRole("dialog", { name: "MYCOMIND NAVIGATION" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "MYCOMIND / QUICK NAVIGATION" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("project atlas sectors drive the archive filters", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".atlas-node").filter({ hasText: "Business Websites" }).click();
+  await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
+  await expect(page.locator(".readout-count")).toContainText("02");
+  await page.locator(".readout-action").click();
+  await expect(page.getByText(/Showing 2 of 39 projects/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
+
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });

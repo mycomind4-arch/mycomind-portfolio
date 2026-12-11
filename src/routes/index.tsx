@@ -4,6 +4,15 @@ import { projects, groupFor, slugFor } from "../data/projects";
 
 export const Route = createFileRoute("/")({ component: PortfolioPage });
 
+const sectorNotes: Record<string, string> = {
+  "AI & Developer Tools": "Tools for building, connecting, and operating software systems.",
+  "Other Experiments": "Unusual ideas, prototypes, and work that does not fit one box.",
+  "Creative Tools": "Publishing, image-making, sound, and creative production.",
+  "Finance & Research": "Research systems that turn complex information into useful signals.",
+  "Civic & Property": "Public information, places, property, permits, and accountability.",
+  "Documents & Legal": "Document intelligence, evidence, correspondence, and practical workflows.",
+  "Business Websites": "Focused digital storefronts and sites for real-world businesses.",
+};
 
 function PortfolioPage() {
   const [activeGroup, setActiveGroup] = useState("All");
@@ -12,7 +21,12 @@ function PortfolioPage() {
   const [paletteQuery, setPaletteQuery] = useState("");
   const [paletteIndex, setPaletteIndex] = useState(0);
   const paletteInput = useRef<HTMLInputElement>(null);
+
   const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
+  const featuredProjects = projects.slice(0, 3);
+  const liveProjects = projects.filter((project) => /LIVE/.test(project.status)).length;
+  const screenshotProjects = projects.filter((project) => Boolean(project.screenshot)).length;
+
   const visibleProjects = useMemo(() => projects.filter((project) => {
     const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
     const query = searchTerm.trim().toLowerCase();
@@ -20,14 +34,36 @@ function PortfolioPage() {
     return matchesGroup && matchesSearch;
   }), [activeGroup, searchTerm]);
 
+  const atlasNodes = useMemo(() => groups.slice(1).map((group, index, all) => {
+    const angle = (index / all.length) * Math.PI * 2 - Math.PI / 2;
+    return {
+      group,
+      count: projects.filter((project) => groupFor(project) === group).length,
+      x: 50 + Math.cos(angle) * 35,
+      y: 50 + Math.sin(angle) * 35,
+      lineX: 300 + Math.cos(angle) * 210,
+      lineY: 300 + Math.sin(angle) * 210,
+    };
+  }), [groups]);
+
+  const selectedCount = activeGroup === "All" ? projects.length : projects.filter((project) => groupFor(project) === activeGroup).length;
+  const selectedDescription = activeGroup === "All"
+    ? "Every project, prototype, and working system in the collection."
+    : sectorNotes[activeGroup] ?? "A focused collection of independent work.";
+
+  const selectGroup = (group: string) => {
+    setActiveGroup(group);
+    setSearchTerm("");
+  };
+
   const paletteItems = useMemo(() => {
     const base: { label: string; detail: string; target?: string; href?: string; action?: () => void }[] = [
-      { label: "All projects", detail: "Browse the complete portfolio", target: "work", action: () => { setActiveGroup("All"); setSearchTerm(""); } },
-      { label: "About the workshop", detail: "How the projects are built", target: "about" },
+      { label: "All projects", detail: "Return to the full project atlas", target: "work", action: () => selectGroup("All") },
+      { label: "About the workshop", detail: "The thinking behind the work", target: "about" },
       { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
       { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
-      ...groups.slice(1).map((group) => ({ label: group, detail: `Explore ${group.toLowerCase()}`, target: "work", action: () => { setActiveGroup(group); setSearchTerm(""); } })),
-      ...projects.map((project) => ({ label: project.name, detail: `${groupFor(project)} · ${project.status}`, target: "work", href: `/projects/${slugFor(project)}` }))
+      ...groups.slice(1).map((group) => ({ label: group, detail: `Explore ${group.toLowerCase()}`, target: "work", action: () => selectGroup(group) })),
+      ...projects.map((project) => ({ label: project.name, detail: `${groupFor(project)} · ${project.status}`, target: "work", href: `/projects/${slugFor(project)}` })),
     ];
     const query = paletteQuery.trim().toLowerCase();
     return query ? base.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query)) : base;
@@ -45,10 +81,13 @@ function PortfolioPage() {
       const target = event.target as HTMLElement | null;
       const typing = !!target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault(); setPaletteOpen((open) => !open); return;
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+        return;
       }
       if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
-        event.preventDefault(); setPaletteOpen(true);
+        event.preventDefault();
+        setPaletteOpen(true);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -73,110 +112,203 @@ function PortfolioPage() {
     return () => observer.disconnect();
   }, []);
 
+  const openPaletteItem = (item: (typeof paletteItems)[number]) => {
+    item.action?.();
+    if (item.href) window.location.href = item.href;
+    else if (item.target) document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth" });
+    setPaletteOpen(false);
+    setPaletteQuery("");
+  };
+
   return (
-    <main className="portfolio">
-      <header className="topbar">
-        <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
-        <nav className="topbar-actions" aria-label="Quick navigation"><a href="#work">Projects</a><button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Jump to… <kbd>⌘ K</kbd></button></nav>
+    <main className="portfolio portfolio-atlas">
+      <header className="topbar atlas-topbar">
+        <a className="brand" href="#top" aria-label="MycoMind home">
+          <span className="brand-mark">M</span>
+          <span>MYCO<span className="brand-light">MIND</span></span>
+        </a>
+        <div className="atlas-topbar-note"><span className="topbar-pulse" /> INDEPENDENT DIGITAL WORKSHOP <i /> HUMBOLDT COUNTY, CA</div>
+        <nav className="topbar-actions" aria-label="Quick navigation">
+          <a href="#work">The work</a>
+          <button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Find anything <kbd>⌘ K</kbd></button>
+        </nav>
       </header>
+
       <nav className="nav-rail" aria-label="Portfolio sections">
-        <a href="#top" aria-label="Home"><span>✳</span><b>Home</b></a>
-        <a href="#work" aria-label="Projects"><span>▦</span><b>Projects</b></a>
+        <a href="#top" aria-label="Home"><span>✳</span><b>Overview</b></a>
+        <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
+        <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
         <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
         <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
         <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
         <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command navigation"><span>⌕</span><b>Search</b></button>
       </nav>
-      <section className="hero" id="top">
-        <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
-        <div className="hero-copy" data-reveal>
-          <p className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT BUILDER · DIGITAL PRODUCTS</p>
-          <h1>Ideas made<br /><span>real.</span></h1>
-          <p className="hero-intro">A growing portfolio of software, tools, and experiments—built to make complicated things feel simple.</p>
-          <a className="text-link" href="#work">Explore the projects <span>↓</span></a>
+
+      <section className="hero atlas-hero" id="top">
+        <div className="atlas-hero-grid" aria-hidden="true" />
+        <div className="hero-copy atlas-hero-copy" data-reveal>
+          <p className="eyebrow"><span className="eyebrow-dot" /> AN INDEPENDENT DIGITAL WORKSHOP <span className="eyebrow-year">EST. 2026</span></p>
+          <h1>Build beyond<br /><span>the obvious.</span></h1>
+          <p className="hero-intro">A living collection of ideas turned into software. Explore the systems, experiments, and tools taking shape inside the MycoMind workshop.</p>
+          <div className="hero-actions">
+            <a className="atlas-primary-link" href="#atlas">Enter the project atlas <span>↘</span></a>
+            <a className="hero-secondary-link" href="#work">Browse all {projects.length} projects <span>↗</span></a>
+          </div>
+          <div className="hero-proof"><span><i /> BUILT INDEPENDENTLY</span><span>IDEAS → WORKING SYSTEMS</span></div>
         </div>
-        <div className="hero-art" aria-label="Explore portfolio categories">
-          <div className="orbit orbit-a" /><div className="orbit orbit-b" />
-          <div className="hero-glass"><div className="glass-top"><span /><span /><span /></div><div className="glass-symbol">M<span>.</span></div><div className="glass-caption">BUILD · CREATE · REFINE</div></div>
-          <button className="orbit-node node-one" type="button" onClick={() => { setActiveGroup("AI & Developer Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>AI & Dev</button>
-          <button className="orbit-node node-two" type="button" onClick={() => { setActiveGroup("Documents & Legal"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Documents</button>
-          <button className="orbit-node node-three" type="button" onClick={() => { setActiveGroup("Finance & Research"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Research</button>
-          <button className="orbit-node node-four" type="button" onClick={() => { setActiveGroup("Creative Tools"); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>Creative</button>
-          <div className="float-chip chip-one">✳ &nbsp; {projects.length} selected projects</div><div className="float-chip chip-two">⌘ &nbsp; Built independently</div>
+
+        <div className="hero-art atlas-art" id="atlas" aria-label="Interactive project atlas">
+          <div className="atlas-topline"><span>01 / SYSTEM MAP</span><span>SELECT A SECTOR</span></div>
+          <div className="atlas-orbit-stage">
+            <svg className="atlas-svg" viewBox="0 0 600 600" aria-hidden="true">
+              <defs>
+                <radialGradient id="atlasGlow"><stop offset="0%" stopColor="#a98bff" stopOpacity=".26" /><stop offset="100%" stopColor="#a98bff" stopOpacity="0" /></radialGradient>
+              </defs>
+              <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(190,174,255,.10)" strokeDasharray="2 10" />
+              <circle cx="300" cy="300" r="190" fill="none" stroke="rgba(190,174,255,.13)" />
+              <circle cx="300" cy="300" r="125" fill="none" stroke="rgba(115,217,245,.12)" strokeDasharray="3 8" />
+              <circle cx="300" cy="300" r="92" fill="url(#atlasGlow)" />
+              {atlasNodes.map((node) => <g key={node.group}>
+                <line x1="300" y1="300" x2={node.lineX} y2={node.lineY} stroke={activeGroup === node.group ? "rgba(169,139,255,.72)" : "rgba(171,160,207,.22)"} strokeWidth={activeGroup === node.group ? "2" : "1"} />
+                <circle cx={node.lineX} cy={node.lineY} r={activeGroup === node.group ? "7" : "4"} fill={activeGroup === node.group ? "#9b7bff" : "#716b91"} />
+              </g>)}
+              <path d="M300 50V550 M50 300H550" stroke="rgba(190,174,255,.07)" strokeDasharray="2 9" />
+            </svg>
+            <button className={`atlas-core ${activeGroup === "All" ? "is-active" : ""}`} type="button" onClick={() => selectGroup("All")} aria-label="Show all projects">
+              <span className="core-mark">M<span>.</span></span>
+              <strong>{projects.length.toString().padStart(2, "0")}</strong>
+              <small>PROJECTS IN ORBIT</small>
+              <i>ALL SYSTEMS</i>
+            </button>
+            {atlasNodes.map((node) => (
+              <button
+                key={node.group}
+                type="button"
+                className={`atlas-node ${activeGroup === node.group ? "is-active" : ""}`}
+                style={{ left: `${node.x}%`, top: `${node.y}%` }}
+                onClick={() => selectGroup(node.group)}
+                aria-pressed={activeGroup === node.group}
+              >
+                <span className="atlas-node-dot" />
+                <strong>{node.group}</strong>
+                <small>{String(node.count).padStart(2, "0")} PROJECTS</small>
+              </button>
+            ))}
+            <div className="atlas-axis axis-top">MYCOMIND / 001</div>
+            <div className="atlas-axis axis-bottom">COORDINATES: INDEPENDENT BY DESIGN</div>
+          </div>
+          <div className="atlas-readout" aria-live="polite">
+            <div className="readout-copy"><span className="readout-label">CURRENT SECTOR</span><strong>{activeGroup === "All" ? "The complete collection" : activeGroup}</strong><p>{selectedDescription}</p></div>
+            <div className="readout-count"><strong>{String(selectedCount).padStart(2, "0")}</strong><span>PROJECTS</span></div>
+            <a href="#work" className="readout-action" onClick={() => { if (activeGroup !== "All") setSearchTerm(""); }}>Explore sector <span>↘</span></a>
+          </div>
         </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 — {String(projects.length).padStart(2, "0")}</span></div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE THE WORK</span><span>MYCOMIND PROJECT ATLAS <i /> 40° 52' N / 124° 05' W</span></div>
       </section>
-      <section className="work-section" id="work">
-        <div className="section-heading" data-reveal><div><p className="eyebrow">THE WORKBENCH</p><h2>Selected projects<span>.</span></h2></div><p className="section-note">A curated selection from the public project archive.<br />Live links were checked for an HTTP response.</p></div>
-        <div className="project-filters" aria-label="Filter projects">
-          <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search projects" aria-label="Search projects" /></label>
-          <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => setActiveGroup(group)}>{group}</button>)}</div>
-          <p className="result-count">Showing {visibleProjects.length} of {projects.length} projects</p>
+
+      <section className="portfolio-signal atlas-signal" aria-label="Portfolio at a glance">
+        <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>PROJECTS & EXPERIMENTS</span></div>
+        <div><strong>{String(liveProjects).padStart(2, "0")}</strong><span>LISTED WITH LIVE DEPLOYMENTS</span></div>
+        <div><strong>{String(screenshotProjects).padStart(2, "0")}</strong><span>REAL PROJECT SCREENSHOTS</span></div>
+        <div className="signal-note"><i /> A WORKSHOP THAT KEEPS EVOLVING</div>
+      </section>
+
+      <section className="featured-section atlas-featured" id="featured">
+        <div className="featured-heading" data-reveal>
+          <div><p className="eyebrow">02 / SELECTED COORDINATES</p><h2>Work in<br /><span>motion.</span></h2></div>
+          <p>Three windows into the workshop. Open a project to see its purpose, current state, source, and live destination where one is verified.</p>
         </div>
-        <div className="project-list">
-          {visibleProjects.map((project, index) => <article className={`project-row project-${project.accent} ${index % 2 === 1 ? "reverse" : ""}`} key={project.name} data-reveal>
-            <div className="project-visual" aria-label={`Visual preview for ${project.name}`}>
-              {project.screenshot ? <img className="project-real-shot" src={project.screenshot} alt={project.name + " application screenshot"} loading="lazy" /> : <div className="portfolio-shot">
-                <div className="shot-toolbar"><span /><span /><span /><small>{project.name}</small></div>
-                <div className="shot-screen">
-                  <div className="shot-sidebar"><b>{project.name.slice(0,1)}</b><i /><i /><i /><i /></div>
-                  <div className="shot-main">
-                    <div className="shot-kicker">{project.category}</div>
-                    <div className="shot-heading">{project.name}</div>
-                    <div className="shot-metrics"><i /><i /><i /></div>
-                    <div className="shot-content"><div className="shot-panel"><i /><i /><i /><i /></div><div className="shot-panel shot-panel-chart"><b /><b /><b /><b /><b /><b /></div></div>
+        <div className="featured-grid">
+          {featuredProjects.map((project, index) => <a className={`featured-card atlas-featured-card featured-card-${index + 1}`} href={`/projects/${slugFor(project)}`} key={project.name} data-reveal>
+            <div className="featured-image">{project.screenshot ? <img src={project.screenshot} alt={`${project.name} application`} loading="lazy" /> : null}<span className="featured-index">0{index + 1} / 03</span><span className="featured-open">↗</span></div>
+            <div className="featured-meta"><span>{project.category}</span><span>{project.status}</span></div>
+            <h3>{project.name}<span>.</span></h3><p>{project.description}</p><span className="featured-explore">OPEN PROJECT FILE <b>↗</b></span>
+          </a>)}
+        </div>
+      </section>
+
+      <section className="work-section atlas-work" id="work">
+        <div className="section-heading" data-reveal>
+          <div><p className="eyebrow">03 / THE WORKING ARCHIVE</p><h2>Explore the collection<span>.</span></h2></div>
+          <p className="section-note">A visual index of every project in the workshop.<br />Filter by sector, search by name, or open a project file.</p>
+        </div>
+        <div className="project-filters atlas-filters" aria-label="Filter projects">
+          <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Find a project…" aria-label="Search projects" /></label>
+          <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => selectGroup(group)}>{group === "All" ? "All work" : group}</button>)}</div>
+          <p className="result-count">Showing {visibleProjects.length} of {projects.length} projects <span>·</span> {activeGroup === "All" ? "All sectors" : activeGroup}</p>
+        </div>
+
+        <div className="atlas-project-grid">
+          {visibleProjects.map((project, index) => <article className={`atlas-project-card project-${project.accent}`} key={project.name}>
+            <a className="atlas-project-image" href={`/projects/${slugFor(project)}`} aria-label={`Open ${project.name} project page`}>
+              {project.screenshot ? <img src={project.screenshot} alt={`${project.name} application screenshot`} loading="lazy" /> : <div className="atlas-image-placeholder"><span>M.</span></div>}
+              <span className="atlas-image-index">{String(index + 1).padStart(2, "0")} / {String(visibleProjects.length).padStart(2, "0")}</span>
+              <span className="atlas-image-open">↗</span>
+            </a>
+            <div className="atlas-project-info">
+              <div className="atlas-project-meta"><span>{groupFor(project)}</span><span className="atlas-status"><i />{project.status}</span></div>
+              <h3><a href={`/projects/${slugFor(project)}`}>{project.name}<span>.</span></a></h3>
+              <p>{project.description}</p>
+              <div className="atlas-project-actions">
+                <a className="atlas-project-open" href={`/projects/${slugFor(project)}`}>Project file <span>↗</span></a>
+                {project.deployment ? <a className="atlas-deployment-link" href={project.deployment} target="_blank" rel="noreferrer">{project.deploymentLabel ?? "Live deployment"}</a> : null}
+                <details className="atlas-links-menu">
+                  <summary>Links & details <span>＋</span></summary>
+                  <div className="atlas-links-content">
+                    <p>{project.details ?? project.description}</p>
+                    {project.repo ? <a href={`https://github.com/mycomind4-arch/${project.repo}`} target="_blank" rel="noreferrer">Source on GitHub ↗</a> : null}
+                    {project.deployment ? <a href={project.deployment} target="_blank" rel="noreferrer">{project.deploymentLabel ?? "Live deployment"} ↗</a> : <span>No verified public demo link</span>}
+                    {project.deployments?.map((deployment) => <a key={deployment.url} href={deployment.url} target="_blank" rel="noreferrer">{deployment.label} ↗</a>)}
                   </div>
-                </div>
-              </div>}
-              <span className="shot-caption">{project.screenshot ? "APPLICATION SCREENSHOT" : "CONCEPT PREVIEW"} · {String(index + 1).padStart(2, "0")}</span>
-            </div>
-            <div className="project-copy">
-              <div className="project-card-top"><span className="project-number">0{index + 1}</span><span className="status-pill"><i />{project.status}</span></div>
-              <p className="eyebrow">{project.category}</p>
-              <h3>{project.name}<span>.</span></h3>
-              <p className="project-description">{project.description}</p>
-              <details className="project-details"><summary>Project details</summary><p>{project.details ?? (project.description + " This repository is part of an evolving independent software portfolio. Its current maturity is shown above; the source repository is the best place to inspect implementation progress.")}</p><span className="detail-category">{groupFor(project)}</span></details>
-              <div className="project-links">
-                <a href={"/projects/" + slugFor(project)} className="project-detail-link">Details <span>↗</span></a>
-                {project.repo ? <a href={`https://github.com/mycomind4-arch/${project.repo}`} target="_blank" rel="noreferrer">GitHub <span>↗</span></a> : null}
-                {project.deployment ? <a href={project.deployment} target="_blank" rel="noreferrer">{project.deploymentLabel ?? "Live deployment"} <span>↗</span></a> : null}
-                {project.deployments?.map((deployment) => <a key={deployment.url} href={deployment.url} target="_blank" rel="noreferrer">{deployment.label} <span>↗</span></a>)}
-                {!project.deployment && !project.deployments?.length ? <span className="coming-soon">No verified public demo link</span> : null}
+                </details>
               </div>
             </div>
           </article>)}
-          {visibleProjects.length === 0 && <p className="empty-results">No projects match that search. Try another term or choose All.</p>}
+          {visibleProjects.length === 0 && <p className="empty-results">No projects match that search. Try another term or choose All work.</p>}
         </div>
       </section>
-      <section className="about-section" id="about" data-reveal><div><p className="eyebrow">THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div><p>This is a living portfolio of independent software projects, spanning AI development tools, document workflows, public-interest research, and creative software. Public repositories are linked directly. Live demo links are shown only for deployments that returned a successful HTTP response during the latest check. Some projects are experimental or works in progress; the status labels are intentional, not claims of completion.</p></section>
-      <section className="youtube-section" id="youtube" data-reveal aria-labelledby="youtube-title">
+
+      <section className="about-section atlas-about" id="about" data-reveal>
+        <div><p className="eyebrow">04 / THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div>
+        <p>This is a living portfolio of independent software projects, spanning AI development tools, document workflows, public-interest research, and creative software. Public repositories are linked directly. Live demo links are shown only for deployments that returned a successful HTTP response during the latest check. Some projects are experimental or works in progress; the status labels are intentional, not claims of completion.</p>
+      </section>
+
+      <section className="youtube-section atlas-youtube" id="youtube" data-reveal aria-labelledby="youtube-title">
         <div className="youtube-copy">
-          <p className="eyebrow">SOUND & ATMOSPHERE</p>
+          <p className="eyebrow">05 / SOUND & ATMOSPHERE</p>
           <h2 id="youtube-title">Humstatic<br /><span>Soundscapes.</span></h2>
           <p>A separate creative channel alongside the software projects. Visit the channel to explore its soundscape videos.</p>
           <a className="youtube-link" href="https://www.youtube.com/@HumstaticSoundscapes" target="_blank" rel="noreferrer">Visit YouTube channel <span>↗</span></a>
         </div>
         <a className="youtube-art" href="https://www.youtube.com/@HumstaticSoundscapes" target="_blank" rel="noreferrer" aria-label="Open the Humstatic Soundscapes YouTube channel">
-          <span className="youtube-play" aria-hidden="true">▶</span>
-          <span className="youtube-art-label">HUMSTATIC SOUNDSCAPES</span>
-          <span className="youtube-art-subtitle">LISTEN · UNWIND · EXPLORE</span>
+          <span className="youtube-play" aria-hidden="true">▶</span><span className="youtube-art-label">HUMSTATIC SOUNDSCAPES</span><span className="youtube-art-subtitle">LISTEN · UNWIND · EXPLORE</span>
         </a>
       </section>
-      <section className="contact-section" id="contact" data-reveal><div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something<br /><span>useful.</span></h2></div><div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div></section>
-      <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a><span>AN INDEPENDENT DIGITAL WORKSHOP</span><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></footer>
+
+      <section className="contact-section atlas-contact" id="contact" data-reveal>
+        <div><p className="eyebrow">06 / START A CONVERSATION</p><h2>Let's make something<br /><span>useful.</span></h2></div>
+        <div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div>
+      </section>
+
+      <footer className="footer atlas-footer">
+        <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
+        <span>AN INDEPENDENT DIGITAL WORKSHOP · 2026</span>
+        <nav><a href="#atlas">Atlas</a><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+
       {paletteOpen && <div className="command-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setPaletteOpen(false); }}>
         <section className="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
-          <div className="command-heading"><span id="command-title">MYCOMIND NAVIGATION</span><button type="button" onClick={() => setPaletteOpen(false)} aria-label="Close navigation">Esc</button></div>
-          <label className="command-search"><span>⌕</span><input ref={paletteInput} value={paletteQuery} onChange={(event) => { setPaletteQuery(event.target.value); setPaletteIndex(0); }} placeholder="Search projects, categories, and pages…" aria-label="Search navigation" onKeyDown={(event) => {
-            if (event.key === "Escape") { setPaletteOpen(false); }
+          <div className="command-heading"><span id="command-title">MYCOMIND / QUICK NAVIGATION</span><button type="button" onClick={() => setPaletteOpen(false)} aria-label="Close navigation">Esc</button></div>
+          <label className="command-search"><span>⌕</span><input ref={paletteInput} value={paletteQuery} onChange={(event) => { setPaletteQuery(event.target.value); setPaletteIndex(0); }} placeholder="Search projects, sectors, and pages…" aria-label="Search navigation" onKeyDown={(event) => {
+            if (event.key === "Escape") setPaletteOpen(false);
             if (event.key === "ArrowDown") { event.preventDefault(); setPaletteIndex((index) => Math.min(index + 1, paletteItems.length - 1)); }
             if (event.key === "ArrowUp") { event.preventDefault(); setPaletteIndex((index) => Math.max(index - 1, 0)); }
-            if (event.key === "Enter" && paletteItems[paletteIndex]) { event.preventDefault(); const item = paletteItems[paletteIndex]; item.action?.(); if (item.href) window.location.href = item.href; else if (item.target) document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth" }); setPaletteOpen(false); setPaletteQuery(""); }
-          }} />
-          </label>
+            if (event.key === "Enter" && paletteItems[paletteIndex]) { event.preventDefault(); openPaletteItem(paletteItems[paletteIndex]); }
+          }} /></label>
           <div className="command-results" role="listbox" aria-label="Navigation results">
-            {paletteItems.map((item, index) => <button type="button" role="option" aria-selected={paletteIndex === index} className={paletteIndex === index ? "selected" : ""} key={`${item.label}-${index}`} onMouseEnter={() => setPaletteIndex(index)} onClick={() => { item.action?.(); if (item.href) window.location.href = item.href; else if (item.target) document.getElementById(item.target)?.scrollIntoView({ behavior: "smooth" }); setPaletteOpen(false); setPaletteQuery(""); }}><span><strong>{item.label}</strong><small>{item.detail}</small></span><i>{item.href?.startsWith("http") ? "↗" : "↵"}</i></button>)}
-            {paletteItems.length === 0 && <p className="command-empty">No matches. Try a project name or category.</p>}
+            {paletteItems.map((item, index) => <button type="button" role="option" aria-selected={paletteIndex === index} className={paletteIndex === index ? "selected" : ""} key={`${item.label}-${index}`} onMouseEnter={() => setPaletteIndex(index)} onClick={() => openPaletteItem(item)}><span><strong>{item.label}</strong><small>{item.detail}</small></span><i>{item.href?.startsWith("http") ? "↗" : "↵"}</i></button>)}
+            {paletteItems.length === 0 && <p className="command-empty">No matches. Try a project name or sector.</p>}
           </div>
           <div className="command-footer"><span>↑ ↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
         </section>
