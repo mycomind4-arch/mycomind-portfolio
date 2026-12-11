@@ -38,7 +38,7 @@ function PortfolioPage() {
     <main className="portfolio">
       <header className="topbar">
         <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
-        <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a className="nav-contact" href="#contact">Get in touch <span>↗</span></a></nav>
+        <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a className="nav-contact" href="#contact">Get in touch <span>↗</span></a></nav>
       </header>
       <section className="hero" id="top">
         <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
@@ -94,8 +94,21 @@ function PortfolioPage() {
         </div>
       </section>
       <section className="about-section" id="about" data-reveal><div><p className="eyebrow">THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div><p>This is a living portfolio of independent software projects, spanning AI development tools, document workflows, public-interest research, and creative software. Public repositories are linked directly. Live demo links are shown only for deployments that returned a successful HTTP response during the latest check. Some projects are experimental or works in progress; the status labels are intentional, not claims of completion.</p></section>
+      <section className="youtube-section" id="youtube" data-reveal aria-labelledby="youtube-title">
+        <div className="youtube-copy">
+          <p className="eyebrow">SOUND & ATMOSPHERE</p>
+          <h2 id="youtube-title">Humstatic<br /><span>Soundscapes.</span></h2>
+          <p>A separate creative channel alongside the software projects. Visit the channel to explore its soundscape videos.</p>
+          <a className="youtube-link" href="https://www.youtube.com/@HumstaticSoundscapes" target="_blank" rel="noreferrer">Visit YouTube channel <span>↗</span></a>
+        </div>
+        <a className="youtube-art" href="https://www.youtube.com/@HumstaticSoundscapes" target="_blank" rel="noreferrer" aria-label="Open the Humstatic Soundscapes YouTube channel">
+          <span className="youtube-play" aria-hidden="true">▶</span>
+          <span className="youtube-art-label">HUMSTATIC SOUNDSCAPES</span>
+          <span className="youtube-art-subtitle">LISTEN · UNWIND · EXPLORE</span>
+        </a>
+      </section>
       <section className="contact-section" id="contact" data-reveal><div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something<br /><span>useful.</span></h2></div><div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div></section>
-      <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a><span>AN INDEPENDENT DIGITAL WORKSHOP</span><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></footer>
+      <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a><span>AN INDEPENDENT DIGITAL WORKSHOP</span><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav><a href="#top">Back to top ↑</a></footer>
     </main>
   );
 }
