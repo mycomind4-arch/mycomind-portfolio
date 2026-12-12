@@ -77,7 +77,7 @@ function CollectionsPage() {
 
       <section className="collection-metrics" aria-label="Collection overview">
         <div><strong>54</strong><span>UNPUBLISHED BOOKS</span><small>Reedsy catalog · individual listings pending import</small></div>
-        <div><strong>07</strong><span>PROMPT SYSTEM COLLECTIONS</span><small>Reusable prompts, model references, and workflows</small></div>
+        <div><strong>02</strong><span>PROMPT SYSTEM COLLECTIONS</span><small>Reusable prompts, model references, and workflows</small></div>
         <div><strong>41</strong><span>PRODUCT PDFS</span><small>Across five assembled product collections</small></div>
       </section>
 
@@ -91,7 +91,7 @@ function CollectionsPage() {
           <span className="category-index">01 / THE LIBRARY</span><span className="category-count">54</span><strong>Books &<br/>Manuscripts</strong><small>Long-form ideas, works in progress, and reading editions.</small><i>Explore books ↗</i>
         </button>
         <button className="category-feature category-prompts" type="button" onClick={() => { setActive("Prompt Systems"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
-          <span className="category-index">02 / THE SYSTEMS</span><span className="category-count">06</span><strong>Prompt<br/>Systems</strong><small>Reusable prompt packs, agent instructions, and operating frameworks.</small><i>Explore systems ↗</i>
+          <span className="category-index">02 / THE SYSTEMS</span><span className="category-count">02</span><strong>Prompt<br/>Systems</strong><small>Reusable prompt packs, agent instructions, and operating frameworks.</small><i>Explore systems ↗</i>
         </button>
         <button className="category-feature category-pdfs" type="button" onClick={() => { setActive("PDF Products"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
           <span className="category-index">03 / THE PRODUCT SHELF</span><span className="category-count">33</span><strong>PDF<br/>Products</strong><small>Polished guides and complete downloadable product bundles.</small><i>Explore products ↗</i>
