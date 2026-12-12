@@ -30,10 +30,14 @@ const items: CatalogItem[] = [
   { title: "Deal Closer OS", kicker: "NEGOTIATION & DEAL EXECUTION", description: "A structured deal workflow with intake, buyer analysis, objection handling, decision paths, and execution guidance.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "4 PDFs", download: "/catalog/deal-closer-os.zip", downloadLabel: "Download PDF collection", sample: "/catalog/deal-closer-os.zip", status: "Product files assembled", tone: "copper" },
   { title: "Deal Closer OS — Core Kernel & Modules", kicker: "DECISION ENGINEERING SYSTEM", description: "The core decision kernel and seven modular prompt documents for structured deal diagnosis, buyer analysis, objection decoding, and decision paths.", category: "PDF Products", format: "PDF product bundle · ZIP", count: "8 PDFs", download: "/catalog/deal-closer-core-kernel.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "copper" },
   { title: "Creative Finance OS", kicker: "CREATIVE DEAL STRUCTURING", description: "A practical operating system for deal intake, seller psychology, structure selection, capital planning, risk review, and execution handoff.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "17 PDFs", download: "/catalog/creative-finance-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "violet" },
+  { title: "AcquireFlow — Main Street Business Acquisition OS", kicker: "SOURCE · QUALIFY · STRUCTURE · ACQUIRE", description: "A six-stage acquisition workflow covering deal sourcing, owner psychology, financial review, offer design, due diligence, transition, and post-acquisition performance. Includes the system overview and completion guide. Use as an organizing framework alongside independent legal, accounting, and financial diligence.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "8 PDFs", download: "/catalog/acquireflow-main-street-acquisition-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "copper" },
   { title: "Self-Employed Edge OS", kicker: "INDEPENDENT WORK & OPERATIONS", description: "A compact toolkit for organizing the decisions and operating habits that come with working for yourself.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "3 PDFs", download: "/catalog/self-employed-edge-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "sage" },
   { title: "Emotional Edge OS", kicker: "COMMUNICATION & DECISION SYSTEMS", description: "A guided framework covering emotional mapping, perspective-taking, influence, timing, and resolution.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "9 PDFs", download: "/catalog/emotional-edge-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "rose" },
   { title: "Claude Code Prompt Library", kicker: "DEVELOPMENT PROMPTS", description: "A focused set of reusable prompts for document workflows, appeals, records requests, small business, and platform development.", category: "Prompt Systems", format: "Markdown prompt library · ZIP bundle", count: "13 prompt files", download: "/catalog/claude-code-prompt-library.zip", downloadLabel: "Download prompt library", status: "Prompt collection", tone: "blue" },
   { title: "LLM System Prompts Archive", kicker: "MODEL & AGENT REFERENCE", description: "A reference collection of model prompts, agent instructions, tool descriptions, and development-system notes gathered for research and experimentation.", category: "Prompt Systems", format: "Text & Markdown archive · ZIP bundle", count: "24 prompt files", download: "/catalog/llm-system-prompts.zip", downloadLabel: "Download prompt archive", status: "Research archive", tone: "indigo" },
+  { title: "Master Edge OS v2", kicker: "PERSONAL EXECUTION & OPERATING SYSTEM", description: "A five-module operating system covering execution, capital, momentum, problem solving, and market reality, with a read-me-first guide, quick start, cheat sheet, and product overview.", category: "Prompt Systems", format: "Prompt system · ZIP bundle", count: "25 prompts · 9 files", download: "/catalog/master-edge-os-v2.zip", downloadLabel: "Download operating system", status: "Packaged product · v2", tone: "gold" },
+  { title: "Day Trader Prompt Library", kicker: "MARKET RESEARCH & TRADING WORKFLOWS", description: "A 15-section educational prompt library covering scanning, catalysts, setup selection, risk sizing, execution, trade management, journaling, market structure, and portfolio review. It is a workflow reference, not a validated trading strategy or investment recommendation.", category: "Prompt Systems", format: "PDF prompt library · ZIP bundle", count: "15 PDF sections", download: "/catalog/day-trader-prompt-library.zip", downloadLabel: "Download prompt library", status: "Packaged reference · educational", tone: "blue" },
+  { title: "Emergent Edge OS", kicker: "EMERGENCE & STRATEGIC CLARITY SYSTEM", description: "A 40-prompt operating system designed to move from reality assessment and signal reduction through structured exploration, emergence, and deliberate action. The original archive contained one trashed duplicate, excluded from this curated package.", category: "Prompt Systems", format: "PDF prompt system · ZIP bundle", count: "40 PDF prompts", download: "/catalog/emergent-edge-os.zip", downloadLabel: "Download operating system", status: "Packaged reference · 40 prompts", tone: "indigo" },
   { title: "The AI IP Holding Company", kicker: "BOOK MANUSCRIPT & COMPANION ASSETS", description: "A chapter-based manuscript about building, acquiring, and monetizing intellectual property, with companion templates, workflows, and publishing materials.", category: "Books & Manuscripts", format: "Structured manuscript · Markdown", count: "Chapter-based manuscript", status: "In development", tone: "gold" },
   { title: "The Aetherforge", kicker: "FICTION / CREATIVE MANUSCRIPT", description: "A story-led book project with multiple preserved PDF editions. The catalog listing is reserved while the correct edition and cover are reviewed.", category: "Books & Manuscripts", format: "Multiple local PDF editions", count: "4 preserved editions", readUrl: "/read/aetherforge", status: "Available to read", tone: "indigo" },
   { title: "How to Become an Icelandic Warlock in 30 Days", kicker: "ILLUSTRATED REFERENCE / CREATIVE BOOK", description: "An expansive creative compendium preserved as a local PDF. Its public-facing description and release status will be finalized during book catalog curation.", category: "Books & Manuscripts", format: "Local PDF manuscript", count: "85-page expanded edition", readUrl: "/read/how-to-become-an-icelandic-warlock-in-30-days", status: "Available to read", tone: "sage" },
@@ -57,7 +61,7 @@ function CollectionsPage() {
     <main className="collection-page">
       <header className="collection-topbar">
         <Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link>
-        <nav><Link to="/">Software portfolio</Link><a href="#catalog">Explore collections</a></nav>
+        <nav><Link to="/">Software portfolio</Link><a href="#memorial-work">Memorial work</a><a href="#catalog">Explore collections</a></nav>
       </header>
 
       <section className="collection-hero">
@@ -77,8 +81,8 @@ function CollectionsPage() {
 
       <section className="collection-metrics" aria-label="Collection overview">
         <div><strong>54</strong><span>UNPUBLISHED BOOKS</span><small>Reedsy catalog · individual listings pending import</small></div>
-        <div><strong>02</strong><span>PROMPT SYSTEM COLLECTIONS</span><small>Reusable prompts, model references, and workflows</small></div>
-        <div><strong>41</strong><span>PRODUCT PDFS</span><small>Across five assembled product collections</small></div>
+        <div><strong>05</strong><span>PROMPT SYSTEM COLLECTIONS</span><small>Reusable prompts, model references, and workflows</small></div>
+        <div><strong>49</strong><span>PRODUCT PDFS</span><small>Across six assembled product collections</small></div>
       </section>
 
       <section className="collection-intro-band">
@@ -91,11 +95,29 @@ function CollectionsPage() {
           <span className="category-index">01 / THE LIBRARY</span><span className="category-count">54</span><strong>Books &<br/>Manuscripts</strong><small>Long-form ideas, works in progress, and reading editions.</small><i>Explore books ↗</i>
         </button>
         <button className="category-feature category-prompts" type="button" onClick={() => { setActive("Prompt Systems"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
-          <span className="category-index">02 / THE SYSTEMS</span><span className="category-count">02</span><strong>Prompt<br/>Systems</strong><small>Reusable prompt packs, agent instructions, and operating frameworks.</small><i>Explore systems ↗</i>
+          <span className="category-index">02 / THE SYSTEMS</span><span className="category-count">05</span><strong>Prompt<br/>Systems</strong><small>Reusable prompt packs, agent instructions, and operating frameworks.</small><i>Explore systems ↗</i>
         </button>
         <button className="category-feature category-pdfs" type="button" onClick={() => { setActive("PDF Products"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
-          <span className="category-index">03 / THE PRODUCT SHELF</span><span className="category-count">33</span><strong>PDF<br/>Products</strong><small>Polished guides and complete downloadable product bundles.</small><i>Explore products ↗</i>
+          <span className="category-index">03 / THE PRODUCT SHELF</span><span className="category-count">49</span><strong>PDF<br/>Products</strong><small>Polished guides and complete downloadable product bundles.</small><i>Explore products ↗</i>
         </button>
+      </section>
+
+      <section className="memorial-showcase" id="memorial-work" aria-labelledby="memorial-title">
+        <div className="memorial-copy">
+          <p className="collection-eyebrow">CREATIVE WORK / MEMORIAL & STONE ENGRAVING</p>
+          <h2 id="memorial-title">A lasting mark.<br/><em>Cut into stone.</em></h2>
+          <p>A dedicated showcase for memorial design and photo-engraving work on absolute-black granite. The process combines careful image preparation, tonal inversion, composition, typography, and laser engraving to translate personal stories into a permanent physical piece.</p>
+          <dl className="memorial-specs">
+            <div><dt>STONE</dt><dd>Absolute black granite</dd></div>
+            <div><dt>FORMAT</dt><dd>24 × 19 in memorial slab</dd></div>
+            <div><dt>METHOD</dt><dd>Inverted grayscale laser engraving</dd></div>
+          </dl>
+          <span className="memorial-note">DESIGN STUDY · REDWOOD COAST / SALMON SUNSET</span>
+        </div>
+        <figure className="memorial-artwork">
+          <img src="/creative/headstone/salmon-sunset-granite-design.png" alt="Monochrome memorial engraving artwork with redwoods, mountains, a lighthouse, salmon, and a coastal sunset" loading="lazy"/>
+          <figcaption>Coastal landscape engraving study prepared for a black-granite memorial.</figcaption>
+        </figure>
       </section>
 
       <section className="catalog-section" id="catalog">
