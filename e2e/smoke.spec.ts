@@ -96,7 +96,7 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
   await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
   await expect(page.locator(".readout-count")).toContainText("02");
   await page.locator(".readout-action").click();
-  await expect(page.getByText(/Showing 2 of 39 projects/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of 40 projects/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
