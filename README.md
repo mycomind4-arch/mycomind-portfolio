@@ -44,3 +44,9 @@ Only deployments that were responding successfully during the latest live check 
 - Keep screenshots and project metadata in source control.
 - Verify deployment URLs before labeling a project live.
 - Preserve the screenshot-left / description-right project layout.
+
+## Publishing & product catalog
+
+The `/collections` route is the separate editorial catalog for books and manuscripts, prompt systems, and downloadable PDF products. Publicly downloadable assets are intentionally curated under `public/catalog/`; private records, personal forms, test notices, and unreviewed manuscript files are not included.
+
+Source materials for the current catalog are organized under `~/Projects/Publishing Assets/`, with compatibility links left at their former Downloads paths. The 54 Reedsy manuscripts are represented as a collection count only until their titles, covers, descriptions, and approved excerpts can be imported safely. The static catalog must not imply that a manuscript is available for download unless its approved file is present under `public/catalog/`.

@@ -8,6 +8,11 @@ const routes = [
   "/foundations",
   "/legal-workbench",
   "/pdf",
+  "/collections",
+  "/read/unveiling-esptech",
+  "/read/the-threshold-of-conscious-evolution",
+  "/read/how-to-become-an-icelandic-warlock-in-30-days",
+  "/read/aetherforge",
   ...projects.map((project) => `/projects/${slugFor(project)}`),
 ];
 

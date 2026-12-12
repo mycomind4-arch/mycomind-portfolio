@@ -1,4 +1,4 @@
 export const appConfig = {
   name: "MycoMind — Independent Software Portfolio",
-  description: "A screenshot-led portfolio of independent software projects, verified live Cloudflare deployments, AI development platforms, document automation, civic technology, and creative tools.",
+  description: "An independent digital workshop portfolio spanning software, books, prompt systems, downloadable PDF products, and creative tools.",
 } as const;

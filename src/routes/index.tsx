@@ -59,6 +59,7 @@ function PortfolioPage() {
   const paletteItems = useMemo(() => {
     const base: { label: string; detail: string; target?: string; href?: string; action?: () => void }[] = [
       { label: "All projects", detail: "Return to the full project atlas", target: "work", action: () => selectGroup("All") },
+      { label: "Books & products", detail: "Explore books, prompt systems, and PDF products", href: "/collections" },
       { label: "About the workshop", detail: "The thinking behind the work", target: "about" },
       { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
       { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
@@ -130,6 +131,7 @@ function PortfolioPage() {
         <div className="atlas-topbar-note"><span className="topbar-pulse" /> INDEPENDENT DIGITAL WORKSHOP <i /> HUMBOLDT COUNTY, CA</div>
         <nav className="topbar-actions" aria-label="Quick navigation">
           <a href="#work">The work</a>
+          <a href="/collections">Books & products</a>
           <button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Find anything <kbd>⌘ K</kbd></button>
         </nav>
       </header>
@@ -138,6 +140,7 @@ function PortfolioPage() {
         <a href="#top" aria-label="Home"><span>✳</span><b>Overview</b></a>
         <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
         <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
+        <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
         <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
         <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
         <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
@@ -293,7 +296,7 @@ function PortfolioPage() {
       <footer className="footer atlas-footer">
         <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
         <span>AN INDEPENDENT DIGITAL WORKSHOP · 2026</span>
-        <nav><a href="#atlas">Atlas</a><a href="#work">Projects</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav>
+        <nav><a href="#atlas">Atlas</a><a href="#work">Projects</a><a href="/collections">Books & products</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav>
         <a href="#top">Back to top ↑</a>
       </footer>
 

@@ -1,0 +1,123 @@
+import { useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/collections")({
+  head: () => ({
+    meta: [
+      { title: "Books, Prompt Systems & PDF Products | MycoMind" },
+      { name: "description", content: "An editorial catalog of independent books, prompt systems, and downloadable PDF product collections from the MycoMind workshop." },
+    ],
+  }),
+  component: CollectionsPage,
+});
+
+type CatalogItem = {
+  title: string;
+  kicker: string;
+  description: string;
+  category: "PDF Products" | "Prompt Systems" | "Books & Manuscripts";
+  format: string;
+  count: string;
+  download?: string;
+  downloadLabel?: string;
+  sample?: string;
+  readUrl?: string;
+  status: string;
+  tone: string;
+};
+
+const items: CatalogItem[] = [
+  { title: "Deal Closer OS", kicker: "NEGOTIATION & DEAL EXECUTION", description: "A structured deal workflow with intake, buyer analysis, objection handling, decision paths, and execution guidance.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "4 PDFs", download: "/catalog/deal-closer-os.zip", downloadLabel: "Download PDF collection", sample: "/catalog/deal-closer-os.zip", status: "Product files assembled", tone: "copper" },
+  { title: "Deal Closer OS — Core Kernel & Modules", kicker: "DECISION ENGINEERING SYSTEM", description: "The core decision kernel and seven modular prompt documents for structured deal diagnosis, buyer analysis, objection decoding, and decision paths.", category: "PDF Products", format: "PDF product bundle · ZIP", count: "8 PDFs", download: "/catalog/deal-closer-core-kernel.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "copper" },
+  { title: "Creative Finance OS", kicker: "CREATIVE DEAL STRUCTURING", description: "A practical operating system for deal intake, seller psychology, structure selection, capital planning, risk review, and execution handoff.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "17 PDFs", download: "/catalog/creative-finance-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "violet" },
+  { title: "Self-Employed Edge OS", kicker: "INDEPENDENT WORK & OPERATIONS", description: "A compact toolkit for organizing the decisions and operating habits that come with working for yourself.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "3 PDFs", download: "/catalog/self-employed-edge-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "sage" },
+  { title: "Emotional Edge OS", kicker: "COMMUNICATION & DECISION SYSTEMS", description: "A guided framework covering emotional mapping, perspective-taking, influence, timing, and resolution.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "9 PDFs", download: "/catalog/emotional-edge-os.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "rose" },
+  { title: "Claude Code Prompt Library", kicker: "DEVELOPMENT PROMPTS", description: "A focused set of reusable prompts for document workflows, appeals, records requests, small business, and platform development.", category: "Prompt Systems", format: "Markdown prompt library · ZIP bundle", count: "13 prompt files", download: "/catalog/claude-code-prompt-library.zip", downloadLabel: "Download prompt library", status: "Prompt collection", tone: "blue" },
+  { title: "LLM System Prompts Archive", kicker: "MODEL & AGENT REFERENCE", description: "A reference collection of model prompts, agent instructions, tool descriptions, and development-system notes gathered for research and experimentation.", category: "Prompt Systems", format: "Text & Markdown archive · ZIP bundle", count: "24 prompt files", download: "/catalog/llm-system-prompts.zip", downloadLabel: "Download prompt archive", status: "Research archive", tone: "indigo" },
+  { title: "The AI IP Holding Company", kicker: "BOOK MANUSCRIPT & COMPANION ASSETS", description: "A chapter-based manuscript about building, acquiring, and monetizing intellectual property, with companion templates, workflows, and publishing materials.", category: "Books & Manuscripts", format: "Structured manuscript · Markdown", count: "Chapter-based manuscript", status: "In development", tone: "gold" },
+  { title: "The Aetherforge", kicker: "FICTION / CREATIVE MANUSCRIPT", description: "A story-led book project with multiple preserved PDF editions. The catalog listing is reserved while the correct edition and cover are reviewed.", category: "Books & Manuscripts", format: "Multiple local PDF editions", count: "4 preserved editions", readUrl: "/read/aetherforge", status: "Available to read", tone: "indigo" },
+  { title: "How to Become an Icelandic Warlock in 30 Days", kicker: "ILLUSTRATED REFERENCE / CREATIVE BOOK", description: "An expansive creative compendium preserved as a local PDF. Its public-facing description and release status will be finalized during book catalog curation.", category: "Books & Manuscripts", format: "Local PDF manuscript", count: "85-page expanded edition", readUrl: "/read/how-to-become-an-icelandic-warlock-in-30-days", status: "Available to read", tone: "sage" },
+  { title: "Unveiling ESPTech", kicker: "NONFICTION / BOOK", description: "A 202-page book by Shane Churchill, preserved in a standard reading edition and a print-ready edition.", category: "Books & Manuscripts", format: "Two preserved PDF editions", count: "202 pages · 2 editions", readUrl: "/read/unveiling-esptech", status: "Available to read", tone: "blue" },
+  { title: "The Threshold of Conscious Evolution", kicker: "BOOK / READING EDITION", description: "A print-ready book project with a separate standard reading edition available as a PDF.", category: "Books & Manuscripts", format: "PDF reading edition", count: "PDF edition", download: "/catalog/books/the-threshold-of-conscious-evolution.pdf", downloadLabel: "Download PDF", readUrl: "/read/the-threshold-of-conscious-evolution", status: "Available to read", tone: "teal" },
+];
+
+const categories = ["All collections", "Books & Manuscripts", "Prompt Systems", "PDF Products"] as const;
+
+function CollectionsPage() {
+  const [active, setActive] = useState<(typeof categories)[number]>("All collections");
+  const [query, setQuery] = useState("");
+  const visible = useMemo(() => items.filter((item) => {
+    const matchesCategory = active === "All collections" || item.category === active;
+    const term = query.trim().toLowerCase();
+    const matchesQuery = !term || [item.title, item.kicker, item.description, item.category].join(" ").toLowerCase().includes(term);
+    return matchesCategory && matchesQuery;
+  }), [active, query]);
+
+  return (
+    <main className="collection-page">
+      <header className="collection-topbar">
+        <Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link>
+        <nav><Link to="/">Software portfolio</Link><a href="#catalog">Explore collections</a></nav>
+      </header>
+
+      <section className="collection-hero">
+        <div className="collection-hero-copy">
+          <p className="collection-eyebrow"><span /> THE PUBLISHING & PRODUCT HOUSE</p>
+          <h1>Ideas made<br /><em>into assets.</em></h1>
+          <p className="collection-intro">Books, original prompt systems, and carefully assembled PDF products from the MycoMind workshop. A growing catalog of intellectual property—organized to be explored, understood, and eventually acquired.</p>
+          <a className="collection-hero-link" href="#catalog">Explore the catalog <span>↘</span></a>
+        </div>
+        <div className="collection-hero-art" aria-label="Editorial collection artwork">
+          <div className="book-stack stack-back"><span>THE WORKING<br/>ARCHIVE</span><small>MYCOMIND / 02</small></div>
+          <div className="book-stack stack-mid"><span>IDEAS<br/>IN MOTION</span><small>FIELD NOTES · VOL. 01</small></div>
+          <div className="book-stack stack-front"><i>M.</i><span>THE<br/>INTELLECTUAL<br/>PROPERTY<br/>COLLECTION</span><small>BOOKS · SYSTEMS · TOOLS</small></div>
+          <div className="hero-art-caption">A PRIVATE WORKSHOP. A GROWING BODY OF WORK.</div>
+        </div>
+      </section>
+
+      <section className="collection-metrics" aria-label="Collection overview">
+        <div><strong>54</strong><span>UNPUBLISHED BOOKS</span><small>Reedsy catalog · individual listings pending import</small></div>
+        <div><strong>07</strong><span>PROMPT SYSTEM COLLECTIONS</span><small>Reusable prompts, model references, and workflows</small></div>
+        <div><strong>41</strong><span>PRODUCT PDFS</span><small>Across five assembled product collections</small></div>
+      </section>
+
+      <section className="collection-intro-band">
+        <div><p className="collection-eyebrow">A DIFFERENT KIND OF PORTFOLIO</p><h2>Not just what we've built.<br/><em>What we've created.</em></h2></div>
+        <p>The software portfolio shows the tools. This collection shows the underlying creative and commercial work: manuscripts, repeatable systems, practical guides, and downloadable products. Each collection has its own place and its own presentation.</p>
+      </section>
+
+      <section className="collection-categories" aria-label="Browse catalog categories">
+        <button className="category-feature category-books" type="button" onClick={() => { setActive("Books & Manuscripts"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <span className="category-index">01 / THE LIBRARY</span><span className="category-count">54</span><strong>Books &<br/>Manuscripts</strong><small>Long-form ideas, works in progress, and reading editions.</small><i>Explore books ↗</i>
+        </button>
+        <button className="category-feature category-prompts" type="button" onClick={() => { setActive("Prompt Systems"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <span className="category-index">02 / THE SYSTEMS</span><span className="category-count">06</span><strong>Prompt<br/>Systems</strong><small>Reusable prompt packs, agent instructions, and operating frameworks.</small><i>Explore systems ↗</i>
+        </button>
+        <button className="category-feature category-pdfs" type="button" onClick={() => { setActive("PDF Products"); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <span className="category-index">03 / THE PRODUCT SHELF</span><span className="category-count">33</span><strong>PDF<br/>Products</strong><small>Polished guides and complete downloadable product bundles.</small><i>Explore products ↗</i>
+        </button>
+      </section>
+
+      <section className="catalog-section" id="catalog">
+        <div className="catalog-heading"><div><p className="collection-eyebrow">THE COLLECTION INDEX / 001</p><h2>Browse the catalog<span>.</span></h2><p>Every collection is clearly labeled by format and current status.</p></div><label className="catalog-search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search titles and systems…" aria-label="Search collections"/></label></div>
+        <div className="catalog-filters" role="group" aria-label="Filter collections">{categories.map((category) => <button type="button" key={category} onClick={() => setActive(category)} className={active === category ? "active" : ""}>{category}</button>)}</div>
+        <div className="catalog-grid">
+          {visible.map((item, index) => <article className={`catalog-card tone-${item.tone}`} key={item.title}>
+            <div className="catalog-cover"><div className="cover-orbit"/><span className="cover-kicker">{item.kicker}</span><div className="cover-title">{item.title}</div><div className="cover-bottom"><span>MYCOMIND COLLECTION</span><b>{String(index + 1).padStart(2, "0")}</b></div></div>
+            <div className="catalog-card-body"><div className="catalog-card-meta"><span>{item.category}</span><span>{item.count}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="catalog-card-foot"><span className="catalog-status"><i/>{item.status}</span><span>{item.format}</span></div>
+              {item.readUrl && <Link className="catalog-download" to={item.readUrl}>Read online <b>↗</b></Link>}{item.download ? <a className="catalog-download" href={item.download} download={item.download.endsWith(".zip") ? true : undefined} target={item.download.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{item.downloadLabel ?? "Open collection"}<b>↗</b></a> : !item.readUrl && <span className="catalog-pending">Catalog listing in preparation <b>↗</b></span>}
+            </div>
+          </article>)}
+          {visible.length === 0 && <p className="catalog-empty">No collection matches that search. Try another title or category.</p>}
+        </div>
+      </section>
+
+      <section className="manuscript-note">
+        <div><p className="collection-eyebrow">THE NEXT ADDITION</p><h2>54 books.<br/><em>One growing library.</em></h2></div>
+        <div><p>The 54 unpublished manuscripts are currently held in Reedsy and will be added as their individual files can be imported. Four locally available book projects are already open in the reading room, including four preserved Aetherforge editions and two Unveiling ESPTech editions. The Reedsy titles will appear here once their manuscripts and metadata are safely imported.</p><span className="manuscript-status"><i/> 54 REEDSY MANUSCRIPTS · IMPORT PENDING</span></div>
+      </section>
+
+      <footer className="collection-footer"><Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link><span>BOOKS · SYSTEMS · PRODUCTS · 2026</span><Link to="/">Return to software portfolio ↗</Link></footer>
+    </main>
+  );
+}

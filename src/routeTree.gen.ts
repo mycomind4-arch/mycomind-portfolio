@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as FoundationsRouteImport } from './routes/foundations'
 import { Route as LegalWorkbenchRouteImport } from './routes/legal-workbench'
 import { Route as PdfRouteImport } from './routes/pdf'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as ReadSlugRouteImport } from './routes/read.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundationsRoute = FoundationsRouteImport.update({
@@ -40,50 +47,78 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReadSlugRoute = ReadSlugRouteImport.update({
+  id: '/read/$slug',
+  path: '/read/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/read/$slug': typeof ReadSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/read/$slug': typeof ReadSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/collections': typeof CollectionsRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/read/$slug': typeof ReadSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/foundations' | '/legal-workbench' | '/pdf' | '/projects/$slug'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/foundations' | '/legal-workbench' | '/pdf' | '/projects/$slug'
-  id:
-    | '__root__'
     | '/'
+    | '/collections'
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
     | '/projects/$slug'
+    | '/read/$slug'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/collections'
+    | '/foundations'
+    | '/legal-workbench'
+    | '/pdf'
+    | '/projects/$slug'
+    | '/read/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/collections'
+    | '/foundations'
+    | '/legal-workbench'
+    | '/pdf'
+    | '/projects/$slug'
+    | '/read/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CollectionsRoute: typeof CollectionsRoute
   FoundationsRoute: typeof FoundationsRoute
   LegalWorkbenchRoute: typeof LegalWorkbenchRoute
   PdfRoute: typeof PdfRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  ReadSlugRoute: typeof ReadSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -93,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foundations': {
@@ -123,15 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/read/$slug': {
+      id: '/read/$slug'
+      path: '/read/$slug'
+      fullPath: '/read/$slug'
+      preLoaderRoute: typeof ReadSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CollectionsRoute: CollectionsRoute,
   FoundationsRoute: FoundationsRoute,
   LegalWorkbenchRoute: LegalWorkbenchRoute,
   PdfRoute: PdfRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  ReadSlugRoute: ReadSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

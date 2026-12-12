@@ -107,3 +107,21 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
+
+
+test("publishing catalog presents books, prompt systems, and downloadable PDF products", async ({ page }) => {
+  await page.goto("/collections");
+  await expect(page).toHaveTitle("Books, Prompt Systems & PDF Products | MycoMind");
+  await expect(page.getByRole("heading", { name: "Ideas made into assets." })).toBeVisible();
+  await expect(page.getByText("54", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Browse the catalog." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Creative Finance OS" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Download PDF collection" }).first()).toHaveAttribute("href", "/catalog/deal-closer-os.zip");
+  await page.locator(".catalog-filters").getByRole("button", { name: "Prompt Systems" }).click();
+  await expect(page.getByRole("heading", { name: "Claude Code Prompt Library" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Creative Finance OS" })).toHaveCount(0);
+  await page.locator(".catalog-filters").getByRole("button", { name: "Books & Manuscripts" }).click();
+  await expect(page.getByRole("heading", { name: "The AI IP Holding Company" })).toBeVisible();
+  await expect(page.getByText(/54 Reedsy manuscripts/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Read online/i }).first()).toBeVisible();
+});
