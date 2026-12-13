@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("portfolio renders its server-rendered home page", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("MycoMind — Independent Software Portfolio");
+  await expect(page).toHaveTitle("MycoMind — Independent Software, AI Tools & Digital Products");
   await expect(page.getByRole("heading", { name: "Build beyond the obvious." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Work in motion." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Explore the collection." })).toBeVisible();
@@ -124,4 +124,37 @@ test("publishing catalog presents books, prompt systems, and downloadable PDF pr
   await expect(page.getByRole("heading", { name: "The AI IP Holding Company" })).toBeVisible();
   await expect(page.getByText(/54 Reedsy manuscripts/i)).toBeVisible();
   await expect(page.getByRole("link", { name: /Read online/i }).first()).toBeVisible();
+});
+
+
+test("finished collection separates live apps, readable books, and downloadable products", async ({ page }) => {
+  await page.goto("/finished");
+  await expect(page).toHaveTitle("Finished & Monetized | MycoMind");
+  await expect(page.getByRole("heading", { name: "Finished work. Ready for the world." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Live applications" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Books & reading editions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Digital products & systems" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open app ↗" }).first()).toHaveAttribute("href", /https:\/\//);
+  await expect(page.getByRole("link", { name: "Read online ↗" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Download product ↗" }).first()).toHaveAttribute("download", "");
+  await page.getByRole("button", { name: "Books", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Books & reading editions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Live applications" })).toHaveCount(0);
+});
+
+
+test("app landing pages expose crawlable SEO metadata and structured product facts", async ({ page, request }) => {
+  await page.goto("/projects/quotecheck-2");
+  await expect(page).toHaveTitle("QuoteCheck 2 | MycoMind Portfolio");
+  await expect(page.getByRole("heading", { name: "QuoteCheck 2." })).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mycomind-portfolio.pages.dev/projects/quotecheck-2");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "QuoteCheck 2 | MycoMind");
+  const structured = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(structured ?? "{}")["@graph"][0].about.name).toBe("QuoteCheck 2");
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/projects/quotecheck-2");
+  const llms = await request.get("/llms.txt");
+  expect(llms.ok()).toBeTruthy();
+  expect(await llms.text()).toContain("[QuoteCheck 2]");
 });

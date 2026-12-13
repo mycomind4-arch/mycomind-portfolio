@@ -9,6 +9,7 @@ const routes = [
   "/legal-workbench",
   "/pdf",
   "/collections",
+  "/finished",
   "/read/unveiling-esptech",
   "/read/the-threshold-of-conscious-evolution",
   "/read/how-to-become-an-icelandic-warlock-in-30-days",
@@ -37,3 +38,13 @@ const notFound = await startHandler.fetch(
 );
 await writeFile(resolve("dist/client/404.html"), await notFound.text());
 console.log("Prerendered 404.html");
+
+// Search and answer-engine discovery: one canonical URL for every public page.
+const site = "https://mycomind-portfolio.pages.dev";
+const publicRoutes = ["/", "/foundations", "/legal-workbench", "/pdf", "/collections", "/finished", ...projects.map((project) => `/projects/${slugFor(project)}`), "/read/unveiling-esptech", "/read/the-threshold-of-conscious-evolution", "/read/how-to-become-an-icelandic-warlock-in-30-days", "/read/aetherforge"];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicRoutes.map((route) => `  <url><loc>${site}${route}</loc></url>`).join("\n")}\n</urlset>\n`;
+await writeFile(resolve("dist/client/sitemap.xml"), sitemap);
+await writeFile(resolve("dist/client/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
+const llms = `# MycoMind Portfolio\n\n> Independent software, AI-assisted tools, research systems, document workflows, books, and digital products created in the MycoMind workshop.\n\n## Browse\n- [All projects](${site}/)\n- [Finished work](${site}/finished)\n- [Books and digital products](${site}/collections)\n- [Foundations](${site}/foundations)\n- [PDF tools](${site}/pdf)\n\n## Project pages\nEach project page explains its purpose, current maturity, available source links, and verified public deployment links where applicable. Do not infer that a project is production-ready merely because it appears in the catalog.\n\n${projects.map((project) => `- [${project.name}](${site}/projects/${slugFor(project)}) — ${project.description} Current status: ${project.status}.`).join("\n")}\n`;
+await writeFile(resolve("dist/client/llms.txt"), llms);
+console.log(`Generated sitemap.xml (${publicRoutes.length} canonical URLs), robots.txt, and llms.txt (${projects.length} project references)`);

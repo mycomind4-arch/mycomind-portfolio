@@ -2,7 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, groupFor, slugFor } from "../data/projects";
 
-export const Route = createFileRoute("/")({ component: PortfolioPage });
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "MycoMind — Independent Software, AI Tools & Digital Products" },
+      { name: "description", content: "Explore independent software, AI-assisted tools, document workflows, research systems, books, and digital products built in the MycoMind workshop." },
+      { name: "robots", content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "MycoMind — Independent Software & Digital Products" },
+      { property: "og:description", content: "A living collection of independent software, AI tools, research systems, books, and digital products." },
+      { property: "og:url", content: "https://mycomind-portfolio.pages.dev/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://mycomind-portfolio.pages.dev/" }],
+  }),
+  component: PortfolioPage,
+});
 
 const sectorNotes: Record<string, string> = {
   "AI & Developer Tools": "Tools for building, connecting, and operating software systems.",
@@ -59,7 +74,8 @@ function PortfolioPage() {
   const paletteItems = useMemo(() => {
     const base: { label: string; detail: string; target?: string; href?: string; action?: () => void }[] = [
       { label: "All projects", detail: "Return to the full project atlas", target: "work", action: () => selectGroup("All") },
-      { label: "Books & products", detail: "Explore books, prompt systems, and PDF products", href: "/collections" },
+      { label: "Finished & monetized", detail: "Finished apps, readable books, and downloadable products", href: "/finished" },
+      { label: "Books & products", detail: "Browse the complete books and products catalog", href: "/collections" },
       { label: "About the workshop", detail: "The thinking behind the work", target: "about" },
       { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
       { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
@@ -121,8 +137,17 @@ function PortfolioPage() {
     setPaletteQuery("");
   };
 
+  const siteStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "name": "MycoMind", "url": "https://mycomind-portfolio.pages.dev/", "description": "An independent digital workshop creating software, AI-assisted tools, research systems, and digital products." },
+      { "@type": "WebSite", "name": "MycoMind Portfolio", "url": "https://mycomind-portfolio.pages.dev/", "publisher": { "@type": "Organization", "name": "MycoMind" }, "inLanguage": "en-US" },
+    ],
+  };
+
   return (
     <main className="portfolio portfolio-atlas">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c") }} />
       <header className="topbar atlas-topbar">
         <a className="brand" href="#top" aria-label="MycoMind home">
           <span className="brand-mark">M</span>
@@ -131,6 +156,7 @@ function PortfolioPage() {
         <div className="atlas-topbar-note"><span className="topbar-pulse" /> INDEPENDENT DIGITAL WORKSHOP <i /> HUMBOLDT COUNTY, CA</div>
         <nav className="topbar-actions" aria-label="Quick navigation">
           <a href="#work">The work</a>
+          <a href="/finished">Finished & monetized</a>
           <a href="/collections">Books & products</a>
           <button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Find anything <kbd>⌘ K</kbd></button>
         </nav>
@@ -140,6 +166,7 @@ function PortfolioPage() {
         <a href="#top" aria-label="Home"><span>✳</span><b>Overview</b></a>
         <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
         <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
+        <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished & monetized</b></a>
         <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
         <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
         <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
@@ -296,7 +323,8 @@ function PortfolioPage() {
       <footer className="footer atlas-footer">
         <a className="brand" href="#top"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></a>
         <span>AN INDEPENDENT DIGITAL WORKSHOP · 2026</span>
-        <nav><a href="#atlas">Atlas</a><a href="#work">Projects</a><a href="/collections">Books & products</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav>
+        <nav><a href="#atlas">Atlas</a><a href="#work">Projects</a><a href="/finished">Finished & monetized</a>
+          <a href="/collections">Books & products</a><a href="#about">About</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a></nav>
         <a href="#top">Back to top ↑</a>
       </footer>
 

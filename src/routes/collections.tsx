@@ -61,7 +61,7 @@ function CollectionsPage() {
     <main className="collection-page">
       <header className="collection-topbar">
         <Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link>
-        <nav><Link to="/">Software portfolio</Link><a href="#memorial-work">Memorial work</a><a href="#catalog">Explore collections</a></nav>
+        <nav><Link to="/">Software portfolio</Link><Link to="/finished">Finished & monetized</Link><a href="#memorial-work">Memorial work</a><a href="#catalog">Explore collections</a></nav>
       </header>
 
       <section className="collection-hero">
@@ -139,7 +139,7 @@ function CollectionsPage() {
         <div><p>The 54 unpublished manuscripts are currently held in Reedsy and will be added as their individual files can be imported. Four locally available book projects are already open in the reading room, including four preserved Aetherforge editions and two Unveiling ESPTech editions. The Reedsy titles will appear here once their manuscripts and metadata are safely imported.</p><span className="manuscript-status"><i/> 54 REEDSY MANUSCRIPTS · IMPORT PENDING</span></div>
       </section>
 
-      <footer className="collection-footer"><Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link><span>BOOKS · SYSTEMS · PRODUCTS · 2026</span><Link to="/">Return to software portfolio ↗</Link></footer>
+      <footer className="collection-footer"><Link to="/finished">Finished & monetized ↗</Link><Link to="/" className="brand"><span className="brand-mark">M</span><span>MYCO<span className="brand-light">MIND</span></span></Link><span>BOOKS · SYSTEMS · PRODUCTS · 2026</span><Link to="/">Return to software portfolio ↗</Link></footer>
     </main>
   );
 }

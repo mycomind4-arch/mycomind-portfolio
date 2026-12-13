@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as FinishedRouteImport } from './routes/finished'
 import { Route as FoundationsRouteImport } from './routes/foundations'
 import { Route as LegalWorkbenchRouteImport } from './routes/legal-workbench'
 import { Route as PdfRouteImport } from './routes/pdf'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const CollectionsRoute = CollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinishedRoute = FinishedRouteImport.update({
+  id: '/finished',
+  path: '/finished',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundationsRoute = FoundationsRouteImport.update({
@@ -56,6 +62,7 @@ const ReadSlugRoute = ReadSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/collections': typeof CollectionsRoute
+  '/finished': typeof FinishedRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/collections': typeof CollectionsRoute
+  '/finished': typeof FinishedRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/collections': typeof CollectionsRoute
+  '/finished': typeof FinishedRoute
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/collections'
+    | '/finished'
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/collections'
+    | '/finished'
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/collections'
+    | '/finished'
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CollectionsRoute: typeof CollectionsRoute
+  FinishedRoute: typeof FinishedRoute
   FoundationsRoute: typeof FoundationsRoute
   LegalWorkbenchRoute: typeof LegalWorkbenchRoute
   PdfRoute: typeof PdfRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/collections'
       fullPath: '/collections'
       preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finished': {
+      id: '/finished'
+      path: '/finished'
+      fullPath: '/finished'
+      preLoaderRoute: typeof FinishedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foundations': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CollectionsRoute: CollectionsRoute,
+  FinishedRoute: FinishedRoute,
   FoundationsRoute: FoundationsRoute,
   LegalWorkbenchRoute: LegalWorkbenchRoute,
   PdfRoute: PdfRoute,
