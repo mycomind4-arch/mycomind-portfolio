@@ -649,3 +649,7 @@ body{background:var(--universe-ink)}
 .product-faq summary { color:#e7e1f3; font-size:14px; cursor:pointer; }
 .product-faq details p { margin:12px 0 0; }
 @media(max-width:720px) { .product-value-grid { grid-template-columns:1fr; } .product-value-grid article { min-height:0; } .product-hero-actions { align-items:stretch; flex-direction:column; } .product-primary-cta,.product-secondary-cta { width:100%; } }
+
+/* Real illustrated covers for the book catalog */
+.catalog-cover.has-cover{padding:0;background:#090d16;display:flex;align-items:center;justify-content:center}
+.catalog-cover-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;box-shadow:0 12px 32px rgba(0,0,0,.3)}
