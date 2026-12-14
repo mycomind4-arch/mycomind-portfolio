@@ -96,7 +96,7 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
   await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
   await expect(page.locator(".readout-count")).toContainText("02");
   await page.locator(".readout-action").click();
-  await expect(page.getByText(/Showing 2 of 40 projects/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of 41 projects/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
@@ -144,17 +144,17 @@ test("finished collection separates live apps, readable books, and downloadable 
 
 
 test("app landing pages expose crawlable SEO metadata and structured product facts", async ({ page, request }) => {
-  await page.goto("/projects/quotecheck-2");
-  await expect(page).toHaveTitle("QuoteCheck 2 | MycoMind Portfolio");
-  await expect(page.getByRole("heading", { name: "QuoteCheck 2." })).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mycomind-portfolio.pages.dev/projects/quotecheck-2");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "QuoteCheck 2 | MycoMind");
+  await page.goto("/projects/quotecheck");
+  await expect(page).toHaveTitle("QuoteCheck | MycoMind Portfolio");
+  await expect(page.getByRole("heading", { name: "QuoteCheck." })).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mycomind-portfolio.pages.dev/projects/quotecheck");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "QuoteCheck | MycoMind");
   const structured = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(structured ?? "{}")["@graph"][0].about.name).toBe("QuoteCheck 2");
+  expect(JSON.parse(structured ?? "{}")["@graph"][0].about.name).toBe("QuoteCheck");
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
-  expect(await sitemap.text()).toContain("/projects/quotecheck-2");
+  expect(await sitemap.text()).toContain("/projects/quotecheck");
   const llms = await request.get("/llms.txt");
   expect(llms.ok()).toBeTruthy();
-  expect(await llms.text()).toContain("[QuoteCheck 2]");
+  expect(await llms.text()).toContain("[QuoteCheck]");
 });
