@@ -51,6 +51,29 @@ const publicRoutes = ["/", "/foundations", "/legal-workbench", "/pdf", "/collect
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicRoutes.map((route) => `  <url><loc>${site}${route}</loc></url>`).join("\n")}\n</urlset>\n`;
 await writeFile(resolve("dist/client/sitemap.xml"), sitemap);
 await writeFile(resolve("dist/client/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
-const llms = `# MycoMind Portfolio\n\n> Independent software, AI-assisted tools, research systems, document workflows, books, and digital products created in the MycoMind workshop.\n\n## Browse\n- [All projects](${site}/)\n- [Finished work](${site}/finished)\n- [Books and digital products](${site}/collections)\n- [Foundations](${site}/foundations)\n- [PDF tools](${site}/pdf)\n\n## Project pages\nEach project page explains its purpose, current maturity, available source links, and verified public deployment links where applicable. Do not infer that a project is production-ready merely because it appears in the catalog.\n\n${projects.map((project) => `- [${project.name}](${site}/projects/${slugFor(project)}) — ${project.description} Current status: ${project.status}.`).join("\n")}\n`;
+const llms = [
+  "# MycoMind Portfolio",
+  "",
+  "> Independent software, AI-assisted tools, research systems, document workflows, books, and digital products created in the MycoMind workshop.",
+  "",
+  "## Browse",
+  `- [All projects](${site}/)`,
+  `- [Finished work](${site}/finished)`,
+  `- [Books and digital products](${site}/collections)`,
+  `- [Application families](${site}/families)`,
+  `- [Prompt systems](${site}/systems)`,
+  `- [Foundations](${site}/foundations)`,
+  `- [PDF tools](${site}/pdf)`,
+  "",
+  "## Application families",
+  ...families.map((family) => `- [${family.title}](${site}/families/${family.slug}) — ${family.description} Projects: ${projectsInFamily(family).map((project) => project.name).join(", ")}.`),
+  "",
+  "## Prompt systems",
+  ...promptSystems.map((system) => `- [${system.title}](${site}/systems/${slugForSystem(system.title)}) — ${system.description} Availability: ${system.download ? "packaged file present" : "source export pending"}.`),
+  "",
+  "## Project pages",
+  "Each project page explains its purpose, current maturity, available source links, and verified public deployment links where applicable. Do not infer that a project is production-ready merely because it appears in the catalog.",
+  ...projects.map((project) => `- [${project.name}](${site}/projects/${slugFor(project)}) — ${project.description} Current status: ${project.status}.`),
+].join("\n") + "\n";
 await writeFile(resolve("dist/client/llms.txt"), llms);
-console.log(`Generated sitemap.xml (${publicRoutes.length} canonical URLs), robots.txt, and llms.txt (${projects.length} project references)`);
+console.log(`Generated sitemap.xml (${publicRoutes.length} canonical URLs), robots.txt, llms.txt, ${families.length} family pages, and ${promptSystems.length} prompt system pages`);
