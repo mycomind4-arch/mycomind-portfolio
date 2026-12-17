@@ -2,6 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import startHandler from "../dist/server/server.js";
 import { projects, slugFor } from "../src/data/projects.ts";
+import { families, projectsInFamily } from "../src/data/families.ts";
+import { promptSystems, slugForSystem } from "../src/data/prompt-systems.ts";
 
 const routes = [
   "/",
@@ -9,6 +11,10 @@ const routes = [
   "/legal-workbench",
   "/pdf",
   "/collections",
+  "/families",
+  ...families.map((family) => `/families/${family.slug}`),
+  "/systems",
+  ...promptSystems.map((system) => `/systems/${slugForSystem(system.title)}`),
   "/finished",
   "/read/unveiling-esptech",
   "/read/the-threshold-of-conscious-evolution",
@@ -41,7 +47,7 @@ console.log("Prerendered 404.html");
 
 // Search and answer-engine discovery: one canonical URL for every public page.
 const site = "https://mycomind-portfolio.pages.dev";
-const publicRoutes = ["/", "/foundations", "/legal-workbench", "/pdf", "/collections", "/finished", ...projects.map((project) => `/projects/${slugFor(project)}`), "/read/unveiling-esptech", "/read/the-threshold-of-conscious-evolution", "/read/how-to-become-an-icelandic-warlock-in-30-days", "/read/aetherforge"];
+const publicRoutes = ["/", "/foundations", "/legal-workbench", "/pdf", "/collections", "/families", ...families.map((family) => `/families/${family.slug}`), "/systems", ...promptSystems.map((system) => `/systems/${slugForSystem(system.title)}`), "/finished", ...projects.map((project) => `/projects/${slugFor(project)}`), "/read/unveiling-esptech", "/read/the-threshold-of-conscious-evolution", "/read/how-to-become-an-icelandic-warlock-in-30-days", "/read/aetherforge"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicRoutes.map((route) => `  <url><loc>${site}${route}</loc></url>`).join("\n")}\n</urlset>\n`;
 await writeFile(resolve("dist/client/sitemap.xml"), sitemap);
 await writeFile(resolve("dist/client/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
