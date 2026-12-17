@@ -1,4 +1,4 @@
-import { projects, type Project } from "./projects";
+import { projects, type Project } from "./projects.ts";
 
 export type ProjectFamily = {
   slug: string;
