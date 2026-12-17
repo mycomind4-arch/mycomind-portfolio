@@ -7,7 +7,8 @@ A responsive, dark editorial portfolio for independent software projects built u
 - Interactive project atlas with selectable sectors, live project counts, and a category-driven archive.
 - Visual project gallery with real screenshots, project details, source links, and live deployment links where verified.
 - Search and category filters across the full project catalog; command navigation opens with Cmd/Ctrl+K or `/`.
-- Individual project detail pages.
+- Individual project detail pages grouped into dedicated product-family landing pages.
+- A dedicated prompt-system library with an individual page for each cataloged prompt pack, clearly distinguishing packaged downloads from source collections awaiting export.
 - Screenshots captured from deployed applications where available.
 - Direct links to verified Cloudflare Pages and Worker deployments.
 - Responsive layout and accessible navigation.

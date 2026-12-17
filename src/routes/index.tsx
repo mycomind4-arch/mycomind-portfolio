@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, groupFor, slugFor } from "../data/projects";
+import { families, projectsInFamily } from "../data/families";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,6 +77,8 @@ function PortfolioPage() {
       { label: "All projects", detail: "Return to the full project atlas", target: "work", action: () => selectGroup("All") },
       { label: "Finished & monetized", detail: "Finished apps, readable books, and downloadable products", href: "/finished" },
       { label: "Books & products", detail: "Browse the complete books and products catalog", href: "/collections" },
+      { label: "App families", detail: "Browse applications grouped by customer workflow", href: "/families" },
+      { label: "Prompt systems", detail: "Open the individual prompt pack library", href: "/systems" },
       { label: "About the workshop", detail: "The thinking behind the work", target: "about" },
       { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
       { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
@@ -158,21 +161,12 @@ function PortfolioPage() {
           <a href="#work">The work</a>
           <a href="/finished">Finished & monetized</a>
           <a href="/collections">Books & products</a>
+          <a href="/families">App families</a>
+          <a href="/systems">Prompt systems</a>
           <button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Find anything <kbd>⌘ K</kbd></button>
         </nav>
       </header>
 
-      <nav className="nav-rail" aria-label="Portfolio sections">
-        <a href="#top" aria-label="Home"><span>✳</span><b>Overview</b></a>
-        <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
-        <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
-        <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished & monetized</b></a>
-        <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
-        <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
-        <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
-        <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
-        <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command navigation"><span>⌕</span><b>Search</b></button>
-      </nav>
 
       <section className="hero atlas-hero" id="top">
         <div className="atlas-hero-grid" aria-hidden="true" />
@@ -243,9 +237,27 @@ function PortfolioPage() {
         <div className="signal-note"><i /> A WORKSHOP THAT KEEPS EVOLVING</div>
       </section>
 
+      <section className="family-directory-section" id="families">
+        <div className="family-directory-heading" data-reveal>
+          <div><p className="eyebrow">02 / PRODUCT ARCHITECTURE</p><h2>Explore by<br/><span>family.</span></h2></div>
+          <p>Related applications now live together. Each family has its own overview, and every app keeps its own project page, status, and source links.</p>
+        </div>
+        <div className="family-directory-grid">
+          {families.map((family, index) => (
+            <a className="family-directory-card" href={`/families/${family.slug}`} key={family.slug} data-reveal>
+              <span className="family-card-index">0{index + 1} / {family.eyebrow}</span>
+              <h3>{family.title}<i>↗</i></h3>
+              <p>{family.description}</p>
+              <strong>{projectsInFamily(family).length.toString().padStart(2, "0")} PROJECTS IN THIS FAMILY</strong>
+            </a>
+          ))}
+        </div>
+        <a className="family-directory-all" href="/families">View all product families <span>↗</span></a>
+      </section>
+
       <section className="featured-section atlas-featured" id="featured">
         <div className="featured-heading" data-reveal>
-          <div><p className="eyebrow">02 / SELECTED COORDINATES</p><h2>Work in<br /><span>motion.</span></h2></div>
+          <div><p className="eyebrow">03 / SELECTED COORDINATES</p><h2>Work in<br /><span>motion.</span></h2></div>
           <p>Three windows into the workshop. Open a project to see its purpose, current state, source, and live destination where one is verified.</p>
         </div>
         <div className="featured-grid">
@@ -259,7 +271,7 @@ function PortfolioPage() {
 
       <section className="work-section atlas-work" id="work">
         <div className="section-heading" data-reveal>
-          <div><p className="eyebrow">03 / THE WORKING ARCHIVE</p><h2>Explore the collection<span>.</span></h2></div>
+          <div><p className="eyebrow">04 / THE WORKING ARCHIVE</p><h2>Explore the collection<span>.</span></h2></div>
           <p className="section-note">A visual index of every project in the workshop.<br />Filter by sector, search by name, or open a project file.</p>
         </div>
         <div className="project-filters atlas-filters" aria-label="Filter projects">
@@ -299,13 +311,13 @@ function PortfolioPage() {
       </section>
 
       <section className="about-section atlas-about" id="about" data-reveal>
-        <div><p className="eyebrow">04 / THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div>
+        <div><p className="eyebrow">05 / THE APPROACH</p><h2>Built with curiosity.<br /><span>Refined with purpose.</span></h2></div>
         <p>This is a living portfolio of independent software projects, spanning AI development tools, document workflows, public-interest research, and creative software. Public repositories are linked directly. Live demo links are shown only for deployments that returned a successful HTTP response during the latest check. Some projects are experimental or works in progress; the status labels are intentional, not claims of completion.</p>
       </section>
 
       <section className="youtube-section atlas-youtube" id="youtube" data-reveal aria-labelledby="youtube-title">
         <div className="youtube-copy">
-          <p className="eyebrow">05 / SOUND & ATMOSPHERE</p>
+          <p className="eyebrow">06 / SOUND & ATMOSPHERE</p>
           <h2 id="youtube-title">Humstatic<br /><span>Soundscapes.</span></h2>
           <p>A separate creative channel alongside the software projects. Visit the channel to explore its soundscape videos.</p>
           <a className="youtube-link" href="https://www.youtube.com/@HumstaticSoundscapes" target="_blank" rel="noreferrer">Visit YouTube channel <span>↗</span></a>
@@ -316,7 +328,7 @@ function PortfolioPage() {
       </section>
 
       <section className="contact-section atlas-contact" id="contact" data-reveal>
-        <div><p className="eyebrow">06 / START A CONVERSATION</p><h2>Let's make something<br /><span>useful.</span></h2></div>
+        <div><p className="eyebrow">07 / START A CONVERSATION</p><h2>Let's make something<br /><span>useful.</span></h2></div>
         <div><p>For questions, collaboration, or a closer look at a project, reach out through the public GitHub profile.</p><a className="contact-link" href="https://github.com/mycomind4-arch" target="_blank" rel="noreferrer">Visit GitHub profile ↗</a></div>
       </section>
 

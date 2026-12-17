@@ -76,15 +76,15 @@ test("command navigation opens projects by keyboard and rail remains usable on m
   await page.locator(".palette-trigger").click();
   const search = page.getByRole("textbox", { name: "Search navigation" });
   await expect(search).toBeFocused();
-  await search.fill("MycoMind XX1");
+  await search.fill("MycoMind");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/projects\/mycomind-xx1$/);
-  await expect(page.getByRole("heading", { name: "MycoMind XX1." })).toBeVisible();
+  await expect(page).toHaveURL(/\/projects\/mycomind$/);
+  await expect(page.getByRole("heading", { name: "MycoMind." })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
-  await page.getByRole("button", { name: "Open command navigation" }).click();
+  await page.keyboard.press("Control+k");
   await expect(page.getByRole("dialog", { name: "MYCOMIND / QUICK NAVIGATION" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -96,7 +96,7 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
   await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
   await expect(page.locator(".readout-count")).toContainText("02");
   await page.locator(".readout-action").click();
-  await expect(page.getByText(/Showing 2 of 41 projects/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of \d+ projects/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
@@ -157,4 +157,74 @@ test("app landing pages expose crawlable SEO metadata and structured product fac
   const llms = await request.get("/llms.txt");
   expect(llms.ok()).toBeTruthy();
   expect(await llms.text()).toContain("[QuoteCheck]");
+});
+
+
+test("shared collapsible navigation is present on every portfolio route", async ({ page }) => {
+  const routes = [
+    "/",
+    "/finished",
+    "/collections",
+    "/families",
+    "/families/mycomind-platform",
+    "/systems",
+    "/systems/claude-code-prompt-library",
+    "/projects/quotecheck",
+    "/read/unveiling-esptech",
+    "/foundations",
+    "/legal-workbench",
+    "/pdf",
+    "/this-route-does-not-exist",
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    const navigation = page.getByRole("navigation", { name: "Portfolio sections" });
+    await expect(navigation, "shared sidebar on " + route).toBeVisible();
+    await expect(navigation.getByRole("link", { name: "App families" })).toHaveAttribute("href", "/families");
+    await expect(navigation.getByRole("link", { name: "Prompt systems" })).toHaveAttribute("href", "/systems");
+    await expect(navigation.getByRole("button", { name: "Keep sidebar expanded" })).toBeVisible();
+  }
+
+  const navigation = page.getByRole("navigation", { name: "Portfolio sections" });
+  await navigation.getByRole("button", { name: "Keep sidebar expanded" }).click();
+  await expect(navigation.getByRole("button", { name: "Collapse sidebar" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/systems");
+  await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toHaveClass(/is-expanded/);
+});
+
+test("every prompt pack opens its own detail page and interactive workflow visualizer", async ({ page }) => {
+  const systems = [
+    ["Claude Code Prompt Library", "claude-code-prompt-library"],
+    ["LLM System Prompts Archive", "llm-system-prompts-archive"],
+    ["Master Edge OS v2", "master-edge-os-v2"],
+    ["Day Trader Prompt Library", "day-trader-prompt-library"],
+    ["Emergent Edge OS", "emergent-edge-os"],
+    ["Decision OS", "decision-os"],
+    ["Prompt Forge", "prompt-forge"],
+    ["DocForge OS", "docforge-os"],
+    ["NovaForge — IP & Attribution System", "novaforge-ip-attribution-system"],
+    ["AI Wealth Optimization Engine", "ai-wealth-optimization-engine"],
+    ["OptiTax AI", "optitax-ai"],
+    ["Brokers Transaction OS", "brokers-transaction-os"],
+    ["DSR Prompt Pack — Service Businesses", "dsr-prompt-pack-service-businesses"],
+    ["Affiliate Kernel OS", "affiliate-kernel-os"],
+    ["Grant Writing & Nonprofit Fundraising OS", "grant-writing-nonprofit-fundraising-os"],
+    ["Constraint Forge OS", "constraint-forge-os"],
+    ["Multifamily Deal Analyzer", "multifamily-deal-analyzer"],
+    ["Deathbed Regret Predictor OS", "deathbed-regret-predictor-os"],
+    ["Light Asset Creation Engine", "light-asset-creation-engine"],
+    ["OptiLife AI — Self-Optimizing Life System", "optilife-ai-self-optimizing-life-system"],
+    ["Marketing Edge OS", "marketing-edge-os"],
+    ["Prompt Pack Infrastructure Suite", "prompt-pack-infrastructure-suite"],
+    ["Ruthless Problem Solver System", "ruthless-problem-solver-system"],
+    ["Distressed Property Discovery System", "distressed-property-discovery-system"],
+    ["AI Roofing & Construction Workflow System", "ai-roofing-construction-workflow-system"],
+  ];
+  for (const [title, slug] of systems) {
+    await page.goto("/systems/" + slug);
+    await expect(page.locator("h1").first(), slug).toContainText(title);
+    await expect(page.getByRole("heading", { name: "See the system in motion." })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Workflow stages" }).getByRole("tab")).toHaveCount(4);
+  }
 });
