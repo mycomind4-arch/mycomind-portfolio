@@ -25,6 +25,7 @@ type CatalogItem = {
   status: string;
   tone: string;
   cover?: string;
+  runtime?: string;
 };
 
 const items: CatalogItem[] = [
@@ -68,7 +69,7 @@ const items: CatalogItem[] = [
   { title: "OptiLife AI — Self-Optimizing Life System", kicker: "PERSONAL SYSTEMS & PLANNING", description: "A two-document concept for a self-optimizing personal operating system. The source material has been inventoried but is not a validated coaching, medical, or wellness product.", category: "Prompt Systems", format: "Google Docs source collection", count: "2 master documents", status: "Drive inventory · export and scope review pending", tone: "sage" },
   { title: "Marketing Edge OS", kicker: "MARKETING STRATEGY & EXECUTION", description: "A research and prompt-system collection for marketing strategy and execution. Its source documents still need authenticated export and a content/readiness review.", category: "Prompt Systems", format: "Google Docs source collection", count: "Research and prompt materials", status: "Drive inventory · export pending", tone: "indigo" },
   { title: "Prompt Pack Infrastructure Suite", kicker: "PROMPT PRODUCT FACTORY", description: "An umbrella architecture for creating, testing, positioning, and packaging prompt-based products. The source set includes a core-promise builder, idea incubator, market-fit synthesis, offer design, product-factory prompt, reality gate, retail compiler editions, system mapper, and value-extraction pack. DocForge OS is cataloged separately.", category: "Prompt Systems", format: "Google Docs source collection", count: "11 infrastructure documents", status: "Drive inventory · export pending", tone: "blue" },
-  { title: "Ruthless Problem Solver System", kicker: "PROBLEM DIAGNOSIS & EXECUTION", description: "A four-stage problem-solving prompt system covering intake and root-cause analysis, solution generation and scoring, execution planning, and red-team review.", category: "Prompt Systems", format: "Google Docs source collection", count: "5 source documents", status: "Drive inventory · export pending", tone: "violet" },
+  { title: "Ruthless Problem Solver System", kicker: "PROBLEM DIAGNOSIS & EXECUTION", description: "A four-stage problem-solving prompt system covering intake and root-cause analysis, solution generation and scoring, execution planning, and red-team review.", category: "Prompt Systems", format: "Google Docs source collection", count: "5 source documents", status: "Drive inventory · export pending", tone: "violet", runtime: "/os/ruthless-problem-solver" },
   { title: "Distressed Property Discovery System", kicker: "PROPERTY RESEARCH & OPPORTUNITY DISCOVERY", description: "A collection of property-discovery research and system materials. It requires source validation, fair-housing and privacy review, and independent financial/legal diligence before any customer-facing use.", category: "Prompt Systems", format: "Google Docs source collection", count: "Multiple source editions", status: "Drive inventory · export and compliance review pending", tone: "copper" },
   { title: "AI Roofing & Construction Workflow System", kicker: "CONTRACTOR OPERATIONS & WORKFLOWS", description: "A roofing and construction workflow-system collection intended to organize repeatable business processes. It is distinct from the Alves Roofing website and has not been validated as a deployed contractor product.", category: "Prompt Systems", format: "Google Docs source collection", count: "13 source documents", status: "Drive inventory · export pending", tone: "blue" },
 
@@ -130,6 +131,7 @@ function CollectionsPage() {
           <span className="category-index">03 / THE PRODUCT SHELF</span><span className="category-count">49</span><strong>PDF<br/>Products</strong><small>Polished guides and complete downloadable product bundles.</small><i>Explore products ↗</i>
         </button>
       </section>
+      <div className="os-console-cta"><div><span>MYCOMIND / UNIVERSAL OS RUNTIME</span><strong>Launch and manage your operating systems.</strong></div><Link to="/os">Open OS console ↗</Link></div>
 
       <section className="memorial-showcase" id="memorial-work" aria-labelledby="memorial-title">
         <div className="memorial-copy">
@@ -156,7 +158,7 @@ function CollectionsPage() {
           {visible.map((item, index) => <article className={`catalog-card tone-${item.tone}`} key={item.title}>
             <div className={`catalog-cover${item.cover ? " has-cover" : ""}`}>{item.cover ? <img className="catalog-cover-image" src={item.cover} alt={`Cover of ${item.title}`} loading="lazy"/> : <><div className="cover-orbit"/><span className="cover-kicker">{item.kicker}</span><div className="cover-title">{item.title}</div><div className="cover-bottom"><span>MYCOMIND COLLECTION</span><b>{String(index + 1).padStart(2, "0")}</b></div></>}</div>
             <div className="catalog-card-body"><div className="catalog-card-meta"><span>{item.category}</span><span>{item.count}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="catalog-card-foot"><span className="catalog-status"><i/>{item.status}</span><span>{item.format}</span></div>
-              {item.readUrl && <Link className="catalog-download" to={item.readUrl}>Read online <b>↗</b></Link>}{item.download ? <a className="catalog-download" href={item.download} download={item.download.endsWith(".zip") ? true : undefined} target={item.download.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{item.downloadLabel ?? "Open collection"}<b>↗</b></a> : !item.readUrl && <span className="catalog-pending">Catalog listing in preparation <b>↗</b></span>}
+              {item.runtime && <Link className="catalog-download" to={item.runtime}>Open OS workspace <b>↗</b></Link>}{item.readUrl && <Link className="catalog-download" to={item.readUrl}>Read online <b>↗</b></Link>}{item.download ? <a className="catalog-download" href={item.download} download={item.download.endsWith(".zip") ? true : undefined} target={item.download.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{item.downloadLabel ?? "Open collection"}<b>↗</b></a> : !item.readUrl && <span className="catalog-pending">Catalog listing in preparation <b>↗</b></span>}
             </div>
           </article>)}
           {visible.length === 0 && <p className="catalog-empty">No collection matches that search. Try another title or category.</p>}
