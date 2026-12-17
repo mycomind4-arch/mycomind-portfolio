@@ -166,7 +166,7 @@ test("shared collapsible navigation is present on every portfolio route", async 
     "/finished",
     "/collections",
     "/families",
-    "/families/mycomind-platform-developer-tools",
+    "/families/mycomind-platform",
     "/systems",
     "/systems/claude-code-prompt-library",
     "/projects/quotecheck",
