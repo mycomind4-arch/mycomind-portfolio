@@ -49,11 +49,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 
 function PortfolioShell({ children }: { children: ReactNode }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setExpanded(window.localStorage.getItem("mycomind-portfolio-sidebar-expanded") === "true");
+  }, []);
+
+  useEffect(() => {
+    if (expanded !== null) {
+      window.localStorage.setItem("mycomind-portfolio-sidebar-expanded", String(expanded));
+    }
+  }, [expanded]);
 
   return (
     <div className="app-shell">
-      <nav className={"nav-rail" + (expanded ? " is-expanded" : "")} aria-label="Portfolio sections">
+      <nav className={"nav-rail" + (expanded === true ? " is-expanded" : "")} aria-label="Portfolio sections">
         <a href="/" aria-label="Home"><span>✳</span><b>Home</b></a>
         <a href="/#work" aria-label="All projects"><span>▦</span><b>All projects</b></a>
         <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished &amp; monetized</b></a>
@@ -64,11 +74,11 @@ function PortfolioShell({ children }: { children: ReactNode }) {
         <button
           className="nav-rail-toggle"
           type="button"
-          aria-label={expanded ? "Collapse sidebar" : "Keep sidebar expanded"}
-          aria-pressed={expanded}
-          onClick={() => setExpanded((value) => !value)}
+          aria-label={expanded === true ? "Collapse sidebar" : "Keep sidebar expanded"}
+          aria-pressed={expanded === true}
+          onClick={() => setExpanded((value) => value !== true)}
         >
-          <span>{expanded ? "‹" : "›"}</span><b>{expanded ? "Collapse sidebar" : "Keep open"}</b>
+          <span>{expanded === true ? "‹" : "›"}</span><b>{expanded === true ? "Collapse sidebar" : "Keep open"}</b>
         </button>
       </nav>
       {children}
