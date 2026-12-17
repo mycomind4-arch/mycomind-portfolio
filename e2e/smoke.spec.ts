@@ -192,3 +192,39 @@ test("shared collapsible navigation is present on every portfolio route", async 
   await page.goto("/systems");
   await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toHaveClass(/is-expanded/);
 });
+
+test("every prompt pack opens its own detail page and interactive workflow visualizer", async ({ page }) => {
+  const systems = [
+    ["Claude Code Prompt Library", "claude-code-prompt-library"],
+    ["LLM System Prompts Archive", "llm-system-prompts-archive"],
+    ["Master Edge OS v2", "master-edge-os-v2"],
+    ["Day Trader Prompt Library", "day-trader-prompt-library"],
+    ["Emergent Edge OS", "emergent-edge-os"],
+    ["Decision OS", "decision-os"],
+    ["Prompt Forge", "prompt-forge"],
+    ["DocForge OS", "docforge-os"],
+    ["NovaForge — IP & Attribution System", "novaforge-ip-attribution-system"],
+    ["AI Wealth Optimization Engine", "ai-wealth-optimization-engine"],
+    ["OptiTax AI", "optitax-ai"],
+    ["Brokers Transaction OS", "brokers-transaction-os"],
+    ["DSR Prompt Pack — Service Businesses", "dsr-prompt-pack-service-businesses"],
+    ["Affiliate Kernel OS", "affiliate-kernel-os"],
+    ["Grant Writing & Nonprofit Fundraising OS", "grant-writing-nonprofit-fundraising-os"],
+    ["Constraint Forge OS", "constraint-forge-os"],
+    ["Multifamily Deal Analyzer", "multifamily-deal-analyzer"],
+    ["Deathbed Regret Predictor OS", "deathbed-regret-predictor-os"],
+    ["Light Asset Creation Engine", "light-asset-creation-engine"],
+    ["OptiLife AI — Self-Optimizing Life System", "optilife-ai-self-optimizing-life-system"],
+    ["Marketing Edge OS", "marketing-edge-os"],
+    ["Prompt Pack Infrastructure Suite", "prompt-pack-infrastructure-suite"],
+    ["Ruthless Problem Solver System", "ruthless-problem-solver-system"],
+    ["Distressed Property Discovery System", "distressed-property-discovery-system"],
+    ["AI Roofing & Construction Workflow System", "ai-roofing-construction-workflow-system"],
+  ];
+  for (const [title, slug] of systems) {
+    await page.goto("/systems/" + slug);
+    await expect(page.locator("h1").first(), slug).toContainText(title);
+    await expect(page.getByRole("heading", { name: "See the system in motion." })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Workflow stages" }).getByRole("tab")).toHaveCount(4);
+  }
+});
