@@ -84,7 +84,7 @@ test("command navigation opens projects by keyboard and rail remains usable on m
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
-  await page.getByRole("button", { name: "Open command navigation" }).click();
+  await page.keyboard.press("Control+k");
   await expect(page.getByRole("dialog", { name: "MYCOMIND / QUICK NAVIGATION" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
