@@ -158,3 +158,37 @@ test("app landing pages expose crawlable SEO metadata and structured product fac
   expect(llms.ok()).toBeTruthy();
   expect(await llms.text()).toContain("[QuoteCheck]");
 });
+
+
+test("shared collapsible navigation is present on every portfolio route", async ({ page }) => {
+  const routes = [
+    "/",
+    "/finished",
+    "/collections",
+    "/families",
+    "/families/mycomind-platform-developer-tools",
+    "/systems",
+    "/systems/claude-code-prompt-library",
+    "/projects/quotecheck",
+    "/read/unveiling-esptech",
+    "/foundations",
+    "/legal-workbench",
+    "/pdf",
+    "/this-route-does-not-exist",
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    const navigation = page.getByRole("navigation", { name: "Portfolio sections" });
+    await expect(navigation, "shared sidebar on " + route).toBeVisible();
+    await expect(navigation.getByRole("link", { name: "App families" })).toHaveAttribute("href", "/families");
+    await expect(navigation.getByRole("link", { name: "Prompt systems" })).toHaveAttribute("href", "/systems");
+    await expect(navigation.getByRole("button", { name: "Keep sidebar expanded" })).toBeVisible();
+  }
+
+  const navigation = page.getByRole("navigation", { name: "Portfolio sections" });
+  await navigation.getByRole("button", { name: "Keep sidebar expanded" }).click();
+  await expect(navigation.getByRole("button", { name: "Collapse sidebar" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/systems");
+  await expect(page.getByRole("navigation", { name: "Portfolio sections" })).toHaveClass(/is-expanded/);
+});
