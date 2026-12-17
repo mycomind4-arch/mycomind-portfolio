@@ -17,6 +17,10 @@ import { Route as LegalWorkbenchRouteImport } from './routes/legal-workbench'
 import { Route as PdfRouteImport } from './routes/pdf'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as ReadSlugRouteImport } from './routes/read.$slug'
+import { Route as FamiliesRouteImport } from './routes/families'
+import { Route as FamiliesSlugRouteImport } from './routes/families.$slug'
+import { Route as SystemsRouteImport } from './routes/systems'
+import { Route as SystemsSlugRouteImport } from './routes/systems.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +62,26 @@ const ReadSlugRoute = ReadSlugRouteImport.update({
   path: '/read/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamiliesRoute = FamiliesRouteImport.update({
+  id: '/families',
+  path: '/families',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamiliesSlugRoute = FamiliesSlugRouteImport.update({
+  id: '/families/$slug',
+  path: '/families/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemsRoute = SystemsRouteImport.update({
+  id: '/systems',
+  path: '/systems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemsSlugRoute = SystemsSlugRouteImport.update({
+  id: '/systems/$slug',
+  path: '/systems/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +92,10 @@ export interface FileRoutesByFullPath {
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/families': typeof FamiliesRoute
+  '/families/$slug': typeof FamiliesSlugRoute
+  '/systems': typeof SystemsRoute
+  '/systems/$slug': typeof SystemsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,6 +129,10 @@ export interface FileRouteTypes {
     | '/pdf'
     | '/projects/$slug'
     | '/read/$slug'
+    | '/families'
+    | '/families/$slug'
+    | '/systems'
+    | '/systems/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +143,10 @@ export interface FileRouteTypes {
     | '/pdf'
     | '/projects/$slug'
     | '/read/$slug'
+    | '/families'
+    | '/families/$slug'
+    | '/systems'
+    | '/systems/$slug'
   id:
     | '__root__'
     | '/'
@@ -132,6 +168,10 @@ export interface RootRouteChildren {
   PdfRoute: typeof PdfRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ReadSlugRoute: typeof ReadSlugRoute
+  FamiliesRoute: typeof FamiliesRoute
+  FamiliesSlugRoute: typeof FamiliesSlugRoute
+  SystemsRoute: typeof SystemsRoute
+  SystemsSlugRoute: typeof SystemsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +232,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReadSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/families': { id: '/families'; path: '/families'; fullPath: '/families'; preLoaderRoute: typeof FamiliesRouteImport; parentRoute: typeof rootRouteImport }
+    '/families/$slug': { id: '/families/$slug'; path: '/families/$slug'; fullPath: '/families/$slug'; preLoaderRoute: typeof FamiliesSlugRouteImport; parentRoute: typeof rootRouteImport }
+    '/systems': { id: '/systems'; path: '/systems'; fullPath: '/systems'; preLoaderRoute: typeof SystemsRouteImport; parentRoute: typeof rootRouteImport }
+    '/systems/$slug': { id: '/systems/$slug'; path: '/systems/$slug'; fullPath: '/systems/$slug'; preLoaderRoute: typeof SystemsSlugRouteImport; parentRoute: typeof rootRouteImport }
   }
 }
 
@@ -204,6 +248,10 @@ const rootRouteChildren: RootRouteChildren = {
   PdfRoute: PdfRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ReadSlugRoute: ReadSlugRoute,
+  FamiliesRoute: FamiliesRoute,
+  FamiliesSlugRoute: FamiliesSlugRoute,
+  SystemsRoute: SystemsRoute,
+  SystemsSlugRoute: SystemsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
