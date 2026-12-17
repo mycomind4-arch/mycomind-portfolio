@@ -45,3 +45,44 @@ export const promptSystems: PromptSystem[] = [
 export function slugForSystem(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+
+export const promptSystemGroups = [
+  "AI, Agents & Prompt Engineering",
+  "Decision & Problem-Solving Systems",
+  "Business & Operating Systems",
+  "Finance, Tax & Transaction Research",
+  "Personal Systems & Reflection",
+  "IP & Governance",
+] as const;
+
+const systemGroupByTitle: Record<string, (typeof promptSystemGroups)[number]> = {
+  "Claude Code Prompt Library": "AI, Agents & Prompt Engineering",
+  "LLM System Prompts Archive": "AI, Agents & Prompt Engineering",
+  "Prompt Forge": "AI, Agents & Prompt Engineering",
+  "DocForge OS": "AI, Agents & Prompt Engineering",
+  "Prompt Pack Infrastructure Suite": "AI, Agents & Prompt Engineering",
+  "Master Edge OS v2": "Decision & Problem-Solving Systems",
+  "Emergent Edge OS": "Decision & Problem-Solving Systems",
+  "Decision OS": "Decision & Problem-Solving Systems",
+  "Constraint Forge OS": "Decision & Problem-Solving Systems",
+  "Ruthless Problem Solver System": "Decision & Problem-Solving Systems",
+  "DSR Prompt Pack — Service Businesses": "Business & Operating Systems",
+  "Affiliate Kernel OS": "Business & Operating Systems",
+  "Grant Writing & Nonprofit Fundraising OS": "Business & Operating Systems",
+  "Light Asset Creation Engine": "Business & Operating Systems",
+  "Marketing Edge OS": "Business & Operating Systems",
+  "AI Roofing & Construction Workflow System": "Business & Operating Systems",
+  "Day Trader Prompt Library": "Finance, Tax & Transaction Research",
+  "AI Wealth Optimization Engine": "Finance, Tax & Transaction Research",
+  "OptiTax AI": "Finance, Tax & Transaction Research",
+  "Brokers Transaction OS": "Finance, Tax & Transaction Research",
+  "Multifamily Deal Analyzer": "Finance, Tax & Transaction Research",
+  "Distressed Property Discovery System": "Finance, Tax & Transaction Research",
+  "Deathbed Regret Predictor OS": "Personal Systems & Reflection",
+  "OptiLife AI — Self-Optimizing Life System": "Personal Systems & Reflection",
+  "NovaForge — IP & Attribution System": "IP & Governance",
+};
+
+export function groupForSystem(system: PromptSystem) {
+  return systemGroupByTitle[system.title] ?? "Decision & Problem-Solving Systems";
+}
