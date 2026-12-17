@@ -106,6 +106,10 @@ export interface FileRoutesByTo {
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/families': typeof FamiliesRoute
+  '/families/$slug': typeof FamiliesSlugRoute
+  '/systems': typeof SystemsRoute
+  '/systems/$slug': typeof SystemsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -117,6 +121,10 @@ export interface FileRoutesById {
   '/pdf': typeof PdfRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
+  '/families': typeof FamiliesRoute
+  '/families/$slug': typeof FamiliesSlugRoute
+  '/systems': typeof SystemsRoute
+  '/systems/$slug': typeof SystemsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -157,6 +165,10 @@ export interface FileRouteTypes {
     | '/pdf'
     | '/projects/$slug'
     | '/read/$slug'
+    | '/families'
+    | '/families/$slug'
+    | '/systems'
+    | '/systems/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
