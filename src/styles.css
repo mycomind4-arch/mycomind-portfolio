@@ -779,3 +779,28 @@ body{background:var(--universe-ink)}
   .nav-rail.is-expanded b{display:none}
   .nav-rail .nav-rail-toggle{margin:0;border-top:0;padding-top:0}
 }
+
+/* Individual prompt system visualizer */
+.system-visualizer{margin:clamp(2rem,6vw,5rem) auto;max-width:1180px;padding:clamp(1.25rem,4vw,3rem);border:1px solid rgba(145,133,255,.22);border-radius:24px;background:linear-gradient(135deg,rgba(71,58,132,.16),rgba(12,15,27,.92) 55%);box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.system-visualizer-heading{max-width:720px;margin-bottom:2rem}
+.system-visualizer-heading h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em;margin:.5rem 0}
+.system-visualizer-heading h2 em{color:#a99aff;font-style:normal}
+.system-visualizer-heading>p:last-child,.system-prompt-playground>div>p:last-child{color:rgba(230,231,244,.68);line-height:1.65}
+.system-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.system-flow button{min-height:130px;text-align:left;padding:1rem;border:1px solid rgba(180,174,255,.18);border-radius:14px;background:rgba(255,255,255,.025);color:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.system-flow button:hover,.system-flow button.is-active{border-color:rgba(164,145,255,.8);background:rgba(125,101,255,.12);transform:translateY(-2px)}
+.system-flow button>span,.system-stage-detail>span{font-size:.7rem;letter-spacing:.14em;color:#aa9aff}
+.system-flow button>b{font-size:1rem}
+.system-flow button>i{font-size:.72rem;color:rgba(230,231,244,.48);font-style:normal;margin-top:auto}
+.system-stage-detail{margin:1rem 0 2rem;padding:1.25rem 1.5rem;border-left:2px solid #9b86ff;background:rgba(255,255,255,.025);border-radius:0 12px 12px 0}
+.system-stage-detail h3{font-size:1.35rem;margin:.45rem 0}
+.system-stage-detail p{color:rgba(230,231,244,.7);margin:0;line-height:1.6}
+.system-prompt-playground{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1rem;align-items:start;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.system-prompt-playground>div{grid-column:1}
+.system-prompt-playground label{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:.55rem;font-size:.7rem;letter-spacing:.12em;color:#b9b3d8}
+.system-prompt-playground textarea{width:100%;resize:vertical;padding:.9rem 1rem;border:1px solid rgba(180,174,255,.24);border-radius:10px;background:rgba(0,0,0,.28);color:#f4f2ff;font:inherit;letter-spacing:normal;line-height:1.5}
+.system-prompt-playground pre{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;padding:1.2rem;border:1px solid rgba(180,174,255,.18);border-radius:12px;background:rgba(0,0,0,.3);color:#d9d4f6;font: .85rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.system-prompt-playground .system-primary-action{justify-self:start;cursor:pointer}
+.system-prompt-playground small{grid-column:1/-1;color:rgba(230,231,244,.5);line-height:1.5}
+@media(max-width:760px){.system-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.system-prompt-playground{grid-template-columns:1fr}.system-prompt-playground>div,.system-prompt-playground label,.system-prompt-playground pre,.system-prompt-playground small{grid-column:1;grid-row:auto}}
+@media(max-width:420px){.system-flow{grid-template-columns:1fr}.system-flow button{min-height:95px}}
