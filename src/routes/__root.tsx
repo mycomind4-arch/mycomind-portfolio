@@ -68,7 +68,7 @@ function PortfolioShell({ children }: { children: ReactNode }) {
         <a href="/#work" aria-label="All projects"><span>▦</span><b>All projects</b></a>
         <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished &amp; monetized</b></a>
         <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books &amp; products</b></a>
-        <a href="/families" aria-label="Application families"><span>▧</span><b>App families</b></a>
+        <a href="/families" aria-label="App families"><span>▧</span><b>App families</b></a>
         <a href="/systems" aria-label="Prompt systems"><span>⌘</span><b>Prompt systems</b></a>
         <a href="/foundations" aria-label="Platform foundations"><span>◈</span><b>Platform foundations</b></a>
         <button
