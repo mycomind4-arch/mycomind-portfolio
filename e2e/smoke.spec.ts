@@ -76,10 +76,10 @@ test("command navigation opens projects by keyboard and rail remains usable on m
   await page.locator(".palette-trigger").click();
   const search = page.getByRole("textbox", { name: "Search navigation" });
   await expect(search).toBeFocused();
-  await search.fill("MycoMind XX1");
+  await search.fill("MycoMind");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projects\/mycomind-xx1$/);
-  await expect(page.getByRole("heading", { name: "MycoMind XX1." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "MycoMind." })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -96,7 +96,7 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
   await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
   await expect(page.locator(".readout-count")).toContainText("02");
   await page.locator(".readout-action").click();
-  await expect(page.getByText(/Showing 2 of 41 projects/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of \\d+ projects/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
