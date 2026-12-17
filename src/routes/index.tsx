@@ -167,20 +167,6 @@ function PortfolioPage() {
         </nav>
       </header>
 
-      <nav className="nav-rail" aria-label="Portfolio sections">
-        <a href="#top" aria-label="Home"><span>✳</span><b>Overview</b></a>
-        <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
-        <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
-        <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished & monetized</b></a>
-        <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
-        <a href="/families" aria-label="Application families"><span>▦</span><b>App families</b></a>
-        <a href="/systems" aria-label="Prompt systems"><span>⌘</span><b>Prompt systems</b></a>
-        <a href="/families" aria-label="Application families"><span>▦</span><b>App families</b></a>\n        <a href="/systems" aria-label="Prompt systems"><span>⌘</span><b>Prompt systems</b></a>
-        <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
-        <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
-        <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
-        <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Open command navigation"><span>⌕</span><b>Search</b></button>
-      </nav>
 
       <section className="hero atlas-hero" id="top">
         <div className="atlas-hero-grid" aria-hidden="true" />
