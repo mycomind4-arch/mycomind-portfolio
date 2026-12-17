@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, groupFor, slugFor } from "../data/projects";
+import { families, projectsInFamily } from "../data/families";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,6 +77,8 @@ function PortfolioPage() {
       { label: "All projects", detail: "Return to the full project atlas", target: "work", action: () => selectGroup("All") },
       { label: "Finished & monetized", detail: "Finished apps, readable books, and downloadable products", href: "/finished" },
       { label: "Books & products", detail: "Browse the complete books and products catalog", href: "/collections" },
+      { label: "App families", detail: "Browse applications grouped by customer workflow", href: "/families" },
+      { label: "Prompt systems", detail: "Open the individual prompt pack library", href: "/systems" },
       { label: "About the workshop", detail: "The thinking behind the work", target: "about" },
       { label: "Humstatic Soundscapes", detail: "Open the YouTube channel", href: "https://www.youtube.com/@HumstaticSoundscapes" },
       { label: "Get in touch", detail: "GitHub contact profile", target: "contact" },
@@ -167,7 +170,7 @@ function PortfolioPage() {
         <a href="#atlas" aria-label="Project atlas"><span>◎</span><b>Project atlas</b></a>
         <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
         <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished & monetized</b></a>
-        <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
+        <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>\n        <a href="/families" aria-label="Application families"><span>▦</span><b>App families</b></a>\n        <a href="/systems" aria-label="Prompt systems"><span>⌘</span><b>Prompt systems</b></a>
         <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
         <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
         <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
@@ -241,6 +244,24 @@ function PortfolioPage() {
         <div><strong>{String(liveProjects).padStart(2, "0")}</strong><span>LISTED WITH LIVE DEPLOYMENTS</span></div>
         <div><strong>{String(screenshotProjects).padStart(2, "0")}</strong><span>REAL PROJECT SCREENSHOTS</span></div>
         <div className="signal-note"><i /> A WORKSHOP THAT KEEPS EVOLVING</div>
+      </section>
+
+      <section className="family-directory-section" id="families">
+        <div className="family-directory-heading" data-reveal>
+          <div><p className="eyebrow">02 / PRODUCT ARCHITECTURE</p><h2>Explore by<br/><span>family.</span></h2></div>
+          <p>Related applications now live together. Each family has its own overview, and every app keeps its own project page, status, and source links.</p>
+        </div>
+        <div className="family-directory-grid">
+          {families.map((family, index) => (
+            <a className="family-directory-card" href={`/families/${family.slug}`} key={family.slug} data-reveal>
+              <span className="family-card-index">0{index + 1} / {family.eyebrow}</span>
+              <h3>{family.title}<i>↗</i></h3>
+              <p>{family.description}</p>
+              <strong>{projectsInFamily(family).length.toString().padStart(2, "0")} PROJECTS IN THIS FAMILY</strong>
+            </a>
+          ))}
+        </div>
+        <a className="family-directory-all" href="/families">View all product families <span>↗</span></a>
       </section>
 
       <section className="featured-section atlas-featured" id="featured">
