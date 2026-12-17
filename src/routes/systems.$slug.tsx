@@ -17,10 +17,10 @@ export const Route = createFileRoute("/systems/$slug")({
 
 function PromptSystemDetail() {
   const system = Route.useLoaderData();
-  if (!system) return <main className="system-detail-page"><p className="collection-eyebrow">SYSTEM NOT FOUND</p><h1>This system is not in the catalog.</h1><a href="/systems">Return to prompt systems</a></main>;
-  const available = Boolean(system.download);
   const [activeStage, setActiveStage] = useState(0);
   const [challenge, setChallenge] = useState("");
+  if (!system) return <main className="system-detail-page"><p className="collection-eyebrow">SYSTEM NOT FOUND</p><h1>This system is not in the catalog.</h1><a href="/systems">Return to prompt systems</a></main>;
+  const available = Boolean(system.download);
   const group = groupForSystem(system);
   const workflows: Record<string, { name: string; detail: string }[]> = {
     "AI, Agents & Prompt Engineering": [
