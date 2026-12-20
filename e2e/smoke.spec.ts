@@ -76,10 +76,10 @@ test("command navigation opens projects by keyboard and rail remains usable on m
   await page.locator(".palette-trigger").click();
   const search = page.getByRole("textbox", { name: "Search navigation" });
   await expect(search).toBeFocused();
-  await search.fill("MycoMind XX1");
+  await search.fill("MycoMind");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/projects\/mycomind-xx1$/);
-  await expect(page.getByRole("heading", { name: "MycoMind XX1." })).toBeVisible();
+  await expect(page).toHaveURL(/\/projects\/mycomind$/);
+  await expect(page.getByRole("heading", { name: "MycoMind." })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -96,7 +96,7 @@ test("project atlas sectors drive the archive filters", async ({ page }) => {
   await expect(page.locator(".atlas-readout")).toContainText("Business Websites");
   await expect(page.locator(".readout-count")).toContainText("02");
   await page.locator(".readout-action").click();
-  await expect(page.getByText(/Showing 2 of 41 projects/)).toBeVisible();
+  await expect(page.getByText(/Showing 2 of 46 projects/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Alves Roofing." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Dennis Ellis Trellis." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tenant Reply." })).toHaveCount(0);
@@ -147,6 +147,8 @@ test("app landing pages expose crawlable SEO metadata and structured product fac
   await page.goto("/projects/quotecheck");
   await expect(page).toHaveTitle("QuoteCheck | MycoMind Portfolio");
   await expect(page.getByRole("heading", { name: "QuoteCheck." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Related work." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Capital Lens/ })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mycomind-portfolio.pages.dev/projects/quotecheck");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "QuoteCheck | MycoMind");
   const structured = await page.locator('script[type="application/ld+json"]').textContent();
@@ -157,4 +159,56 @@ test("app landing pages expose crawlable SEO metadata and structured product fac
   const llms = await request.get("/llms.txt");
   expect(llms.ok()).toBeTruthy();
   expect(await llms.text()).toContain("[QuoteCheck]");
+});
+
+
+test("project archive searches repository details and filters by maturity", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-app-ready", "true");
+  const search = page.getByRole("textbox", { name: "Search projects" });
+  await search.fill("mycomind-unified");
+  await expect(page.locator("#work").getByRole("heading", { name: "MycoMind." })).toBeVisible();
+  await expect(page.getByText(/Showing 1 of 46 projects/)).toBeVisible();
+  await search.fill("");
+  await page.getByRole("button", { name: "Live", exact: true }).click();
+  await expect(page.locator(".result-count")).toContainText("Live");
+  await expect(page.getByRole("button", { name: "Live", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".result-count")).not.toContainText("Showing 46 of 46 projects");
+});
+
+test("project screenshots open in an accessible full-size viewer and close with Escape", async ({ page }) => {
+  await page.goto("/projects/quotecheck");
+  const expand = page.getByRole("button", { name: "Expand QuoteCheck screenshot" });
+  await expect(expand).toBeVisible();
+  await expand.click();
+  const viewer = page.getByRole("dialog", { name: "QuoteCheck screenshot viewer" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("img", { name: "QuoteCheck full-size application screenshot" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expand.click();
+  await page.getByRole("button", { name: "Close screenshot viewer" }).click();
+  await expect(viewer).toHaveCount(0);
+});
+
+test("flagship project pages present substantive case studies and honest readiness boundaries", async ({ page }) => {
+  const cases = [
+    { slug: "mycomind", heading: "From problem to working system.", capability: "Agent runtime with Git checkpoints", boundary: "local application, not a public hosted service" },
+    { slug: "quotecheck", heading: "From problem to working system.", capability: "Browser-local PDF extraction and OCR", boundary: "AI review is disabled in the standard workflow" },
+    { slug: "fairprocess", heading: "From problem to working system.", capability: "Timeline generation and discrepancy detection", boundary: "Detailed runtime, data-source coverage, production validation" },
+    { slug: "mail-a-pdf", heading: "From problem to working system.", capability: "Local PDF rendering and document viewing", boundary: "Physical mailing, payment, and delivery are not claimed" },
+    { slug: "sentinel", heading: "From problem to working system.", capability: "A Python analysis engine available for local execution", boundary: "do not run a live monitoring feed" },
+    { slug: "mycocommander", heading: "From problem to working system.", capability: "An append-only JSONL audit trail", boundary: "they do not execute the proposed operation" },
+  ];
+  for (const item of cases) {
+    await page.goto("/projects/" + item.slug);
+    const section = page.locator(".case-study");
+    await expect(section).toBeVisible();
+    await expect(section.getByRole("heading", { name: item.heading })).toBeVisible();
+    await expect(section.getByText(item.capability, { exact: false })).toBeVisible();
+    await expect(section.getByText(item.boundary, { exact: false })).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(mobileWidth, `mobile overflow on ${item.slug}`).toBeLessThanOrEqual(390);
+  }
 });

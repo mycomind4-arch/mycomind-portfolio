@@ -32,22 +32,33 @@ const sectorNotes: Record<string, string> = {
 function PortfolioPage() {
   const [activeGroup, setActiveGroup] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
   const [paletteIndex, setPaletteIndex] = useState(0);
   const paletteInput = useRef<HTMLInputElement>(null);
 
   const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
-  const featuredProjects = projects.slice(0, 3);
+  const featuredNames = ["MycoMind", "QuoteCheck", "FairProcess"];
+  const featuredProjects = featuredNames
+    .map((name) => projects.find((project) => project.name === name))
+    .filter((project): project is (typeof projects)[number] => Boolean(project));
   const liveProjects = projects.filter((project) => /LIVE/.test(project.status)).length;
   const screenshotProjects = projects.filter((project) => Boolean(project.screenshot)).length;
 
   const visibleProjects = useMemo(() => projects.filter((project) => {
     const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
+    const status = /LIVE/.test(project.status) ? "Live" : /LOCAL/.test(project.status) ? "Local" : "In development";
+    const matchesStatus = statusFilter === "All" || status === statusFilter;
     const query = searchTerm.trim().toLowerCase();
-    const matchesSearch = !query || [project.name, project.category, project.description].join(" ").toLowerCase().includes(query);
-    return matchesGroup && matchesSearch;
-  }), [activeGroup, searchTerm]);
+    const searchable = [
+      project.name, project.category, project.description, project.details ?? "",
+      project.status, project.repo ?? "", project.deployment ?? "",
+      ...(project.deployments ?? []).map((deployment) => deployment.label),
+    ].join(" ").toLowerCase();
+    const matchesSearch = !query || searchable.includes(query);
+    return matchesGroup && matchesStatus && matchesSearch;
+  }), [activeGroup, searchTerm, statusFilter]);
 
   const atlasNodes = useMemo(() => groups.slice(1).map((group, index, all) => {
     const angle = (index / all.length) * Math.PI * 2 - Math.PI / 2;
@@ -68,6 +79,7 @@ function PortfolioPage() {
 
   const selectGroup = (group: string) => {
     setActiveGroup(group);
+    setStatusFilter("All");
     setSearchTerm("");
   };
 
@@ -265,7 +277,10 @@ function PortfolioPage() {
         <div className="project-filters atlas-filters" aria-label="Filter projects">
           <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Find a project…" aria-label="Search projects" /></label>
           <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => selectGroup(group)}>{group === "All" ? "All work" : group}</button>)}</div>
-          <p className="result-count">Showing {visibleProjects.length} of {projects.length} projects <span>·</span> {activeGroup === "All" ? "All sectors" : activeGroup}</p>
+          <div className="status-filters" role="group" aria-label="Filter by project status">
+            {["All", "Live", "Local", "In development"].map((status) => <button type="button" key={status} className={statusFilter === status ? "active" : ""} aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)}>{status}</button>)}
+          </div>
+          <p className="result-count" aria-live="polite">Showing {visibleProjects.length} of {projects.length} projects <span>·</span> {activeGroup === "All" ? "All sectors" : activeGroup} <span>·</span> {statusFilter === "All" ? "All statuses" : statusFilter}</p>
         </div>
 
         <div className="atlas-project-grid">
