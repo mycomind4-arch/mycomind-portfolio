@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { projects, groupFor, slugFor } from "../data/projects";
+import { projects, groupFor, slugFor, lifecycleFor, accessFor } from "../data/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,16 +39,48 @@ function PortfolioPage() {
   const paletteInput = useRef<HTMLInputElement>(null);
 
   const groups = useMemo(() => ["All", ...Array.from(new Set(projects.map(groupFor)))], []);
-  const featuredNames = ["MycoMind", "QuoteCheck", "FairProcess"];
+  const featuredNames = ["MycoMind", "QuoteCheck", "FairProcess", "Mail-a-PDF", "PermitSignal", "AccessForge"];
   const featuredProjects = featuredNames
     .map((name) => projects.find((project) => project.name === name))
     .filter((project): project is (typeof projects)[number] => Boolean(project));
-  const liveProjects = projects.filter((project) => /LIVE/.test(project.status)).length;
+  const featuredStories: Record<string, { kicker: string; focus: string[]; note: string }> = {
+    MycoMind: {
+      kicker: "THE LOCAL-FIRST WORKSPACE",
+      focus: ["Persistent project memory", "Owner-approved local file access", "Task-specific agent coordination"],
+      note: "A running local application with explicit folder permissions—not an unrestricted hosted agent.",
+    },
+    QuoteCheck: {
+      kicker: "DOCUMENT & QUOTE INTELLIGENCE",
+      focus: ["Browser-local PDF analysis", "Arithmetic and scope reconciliation", "Evidence-linked report export"],
+      note: "A public deployment is listed; quote documents stay in the browser workflow rather than a quote-analysis backend.",
+    },
+    FairProcess: {
+      kicker: "PROPERTY PROCESS TRANSPARENCY",
+      focus: ["GIS and property context", "Public-record ingestion", "Timelines and discrepancy review"],
+      note: "A public Worker deployment is listed. Runtime coverage and production validation are not yet documented here.",
+    },
+    "Mail-a-PDF": {
+      kicker: "THE DOCUMENT WORKSPACE",
+      focus: ["Local PDF rendering", "Page operations and export", "OCR and form-editing workflows"],
+      note: "The application repository is available; the former deployment has not been verified against the current source.",
+    },
+    PermitSignal: {
+      kicker: "PUBLIC-SECTOR OPPORTUNITY RESEARCH",
+      focus: ["Authorized public-source ingestion", "Document change detection", "Traceable permit and bid signals"],
+      note: "The Accela connector is manually invoked; recurring collection and direct UI triggering are not claimed.",
+    },
+    AccessForge: {
+      kicker: "DOCUMENT ACCESSIBILITY REVIEW",
+      focus: ["PDF and Office document audits", "Evidence-linked findings", "Human review and validation"],
+      note: "The commercial product layer remains in development; automated findings are diagnostic support, not certification.",
+    },
+  };
+  const liveProjects = projects.filter((project) => lifecycleFor(project) === "Live").length;
   const screenshotProjects = projects.filter((project) => Boolean(project.screenshot)).length;
 
   const visibleProjects = useMemo(() => projects.filter((project) => {
     const matchesGroup = activeGroup === "All" || groupFor(project) === activeGroup;
-    const status = /LIVE/.test(project.status) ? "Live" : /LOCAL/.test(project.status) ? "Local" : "In development";
+    const status = lifecycleFor(project);
     const matchesStatus = statusFilter === "All" || status === statusFilter;
     const query = searchTerm.trim().toLowerCase();
     const searchable = [
@@ -258,14 +290,31 @@ function PortfolioPage() {
       <section className="featured-section atlas-featured" id="featured">
         <div className="featured-heading" data-reveal>
           <div><p className="eyebrow">02 / SELECTED COORDINATES</p><h2>Work in<br /><span>motion.</span></h2></div>
-          <p>Three windows into the workshop. Open a project to see its purpose, current state, source, and live destination where one is verified.</p>
+          <p>Six substantial projects, shown with their real application captures, current availability, and a direct path into the source or project record.</p>
         </div>
-        <div className="featured-grid">
-          {featuredProjects.map((project, index) => <a className={`featured-card atlas-featured-card featured-card-${index + 1}`} href={`/projects/${slugFor(project)}`} key={project.name} data-reveal>
-            <div className="featured-image">{project.screenshot ? <img src={project.screenshot} alt={`${project.name} application`} loading="lazy" /> : null}<span className="featured-index">0{index + 1} / 03</span><span className="featured-open">↗</span></div>
-            <div className="featured-meta"><span>{project.category}</span><span>{project.status}</span></div>
-            <h3>{project.name}<span>.</span></h3><p>{project.description}</p><span className="featured-explore">OPEN PROJECT FILE <b>↗</b></span>
-          </a>)}
+        <div className="featured-grid featured-rows">
+          {featuredProjects.map((project, index) => {
+            const story = featuredStories[project.name];
+            const publicLive = lifecycleFor(project) === "Live" && accessFor(project) === "Public" && Boolean(project.deployment);
+            return <article className={`featured-card atlas-featured-card featured-row ${index % 2 ? "is-reversed" : ""}`} key={project.name} data-reveal>
+              <a className="featured-image" href={`/projects/${slugFor(project)}`} aria-label={`Open ${project.name} project dossier`}>
+                <img src={project.screenshot!} alt={`${project.name} application screenshot`} loading="lazy" />
+                <span className="featured-index">0{index + 1} / 06</span><span className="featured-open">↗</span>
+              </a>
+              <div className="featured-copy">
+                <div className="featured-meta"><span>{story.kicker}</span><span>{lifecycleFor(project)} · {accessFor(project)}</span></div>
+                <h3>{project.name}<span>.</span></h3>
+                <p>{project.description}</p>
+                <div className="featured-focus"><span>WHAT IT BRINGS TOGETHER</span><ul>{story.focus.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                <p className="featured-note">{story.note}</p>
+                <div className="featured-actions">
+                  <a className="featured-dossier" href={`/projects/${slugFor(project)}`}>Explore project dossier <span>↗</span></a>
+                  {project.repo && <a href={`https://github.com/mycomind4-arch/${project.repo}`} target="_blank" rel="noreferrer">Inspect source ↗</a>}
+                  {publicLive && <a href={project.deployment} target="_blank" rel="noreferrer">Open live app ↗</a>}
+                </div>
+              </div>
+            </article>;
+          })}
         </div>
       </section>
 
@@ -278,7 +327,7 @@ function PortfolioPage() {
           <label className="project-search"><span>⌕</span><input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Find a project…" aria-label="Search projects" /></label>
           <div className="filter-chips">{groups.map((group) => <button type="button" key={group} className={activeGroup === group ? "active" : ""} onClick={() => selectGroup(group)}>{group === "All" ? "All work" : group}</button>)}</div>
           <div className="status-filters" role="group" aria-label="Filter by project status">
-            {["All", "Live", "Local", "In development"].map((status) => <button type="button" key={status} className={statusFilter === status ? "active" : ""} aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)}>{status}</button>)}
+            {["All", "Live", "Private demo", "Local", "Prototype", "Concept", "Disabled", "In development", "Unclassified"].map((status) => <button type="button" key={status} className={statusFilter === status ? "active" : ""} aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)}>{status}</button>)}
           </div>
           <p className="result-count" aria-live="polite">Showing {visibleProjects.length} of {projects.length} projects <span>·</span> {activeGroup === "All" ? "All sectors" : activeGroup} <span>·</span> {statusFilter === "All" ? "All statuses" : statusFilter}</p>
         </div>
@@ -291,7 +340,7 @@ function PortfolioPage() {
               <span className="atlas-image-open">↗</span>
             </a>
             <div className="atlas-project-info">
-              <div className="atlas-project-meta"><span>{groupFor(project)}</span><span className="atlas-status"><i />{project.status}</span></div>
+              <div className="atlas-project-meta"><span>{groupFor(project)}</span><span className={`atlas-status lifecycle-${lifecycleFor(project).toLowerCase().replace(/\s+/g, "-")}`}><i />{lifecycleFor(project)}</span></div>
               <h3><a href={`/projects/${slugFor(project)}`}>{project.name}<span>.</span></a></h3>
               <p>{project.description}</p>
               <div className="atlas-project-actions">

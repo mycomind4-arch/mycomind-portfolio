@@ -28,6 +28,13 @@ type CatalogItem = {
   runtime?: string;
 };
 
+type CatalogAvailability = "Available now" | "Source inventory" | "In preparation";
+function availabilityFor(item: CatalogItem): CatalogAvailability {
+  if (item.readUrl || item.download || item.runtime) return "Available now";
+  if (/Drive inventory|Drive import pending|export pending|source collection|source document/i.test(item.status)) return "Source inventory";
+  return "In preparation";
+}
+
 const items: CatalogItem[] = [
   { title: "Deal Closer OS", kicker: "NEGOTIATION & DEAL EXECUTION", description: "A structured deal workflow with intake, buyer analysis, objection handling, decision paths, and execution guidance.", category: "PDF Products", format: "PDF toolkit · ZIP bundle", count: "4 PDFs", download: "/catalog/deal-closer-os.zip", downloadLabel: "Download PDF collection", sample: "/catalog/deal-closer-os.zip", status: "Product files assembled", tone: "copper" },
   { title: "Deal Closer OS — Core Kernel & Modules", kicker: "DECISION ENGINEERING SYSTEM", description: "The core decision kernel and seven modular prompt documents for structured deal diagnosis, buyer analysis, objection decoding, and decision paths.", category: "PDF Products", format: "PDF product bundle · ZIP", count: "8 PDFs", download: "/catalog/deal-closer-core-kernel.zip", downloadLabel: "Download PDF collection", status: "Product files assembled", tone: "copper" },
@@ -80,12 +87,16 @@ const categories = ["All collections", "Books & Manuscripts", "Prompt Systems", 
 function CollectionsPage() {
   const [active, setActive] = useState<(typeof categories)[number]>("All collections");
   const [query, setQuery] = useState("");
+  const [availability, setAvailability] = useState<"All" | CatalogAvailability>("All");
   const visible = useMemo(() => items.filter((item) => {
     const matchesCategory = active === "All collections" || item.category === active;
+    const matchesAvailability = availability === "All" || availabilityFor(item) === availability;
     const term = query.trim().toLowerCase();
-    const matchesQuery = !term || [item.title, item.kicker, item.description, item.category].join(" ").toLowerCase().includes(term);
-    return matchesCategory && matchesQuery;
-  }), [active, query]);
+    const matchesQuery = !term || [item.title, item.kicker, item.description, item.category, item.status].join(" ").toLowerCase().includes(term);
+    return matchesCategory && matchesAvailability && matchesQuery;
+  }), [active, availability, query]);
+  const availableCount = items.filter((item) => availabilityFor(item) === "Available now").length;
+  const sourceCount = items.filter((item) => availabilityFor(item) === "Source inventory").length;
 
   return (
     <main className="collection-page">
@@ -154,14 +165,15 @@ function CollectionsPage() {
       <section className="catalog-section" id="catalog">
         <div className="catalog-heading"><div><p className="collection-eyebrow">THE COLLECTION INDEX / 001</p><h2>Browse the catalog<span>.</span></h2><p>Every collection is clearly labeled by format and current status.</p></div><label className="catalog-search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search titles and systems…" aria-label="Search collections"/></label></div>
         <div className="catalog-filters" role="group" aria-label="Filter collections">{categories.map((category) => <button type="button" key={category} onClick={() => setActive(category)} className={active === category ? "active" : ""}>{category}</button>)}</div>
+        <div className="catalog-availability" role="group" aria-label="Filter by availability">{(["All", "Available now", "Source inventory", "In preparation"] as const).map((value) => <button type="button" key={value} onClick={() => setAvailability(value)} className={availability === value ? "active" : ""} aria-pressed={availability === value}>{value}</button>)}<span>{visible.length} of {items.length} collections · {availableCount} accessible now · {sourceCount} source inventories</span></div>
         <div className="catalog-grid">
           {visible.map((item, index) => <article className={`catalog-card tone-${item.tone}`} key={item.title}>
             <div className={`catalog-cover${item.cover ? " has-cover" : ""}`}>{item.cover ? <img className="catalog-cover-image" src={item.cover} alt={`Cover of ${item.title}`} loading="lazy"/> : <><div className="cover-orbit"/><span className="cover-kicker">{item.kicker}</span><div className="cover-title">{item.title}</div><div className="cover-bottom"><span>MYCOMIND COLLECTION</span><b>{String(index + 1).padStart(2, "0")}</b></div></>}</div>
-            <div className="catalog-card-body"><div className="catalog-card-meta"><span>{item.category}</span><span>{item.count}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="catalog-card-foot"><span className="catalog-status"><i/>{item.status}</span><span>{item.format}</span></div>
+            <div className="catalog-card-body"><div className="catalog-card-meta"><span>{item.category}</span><span>{item.count}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="catalog-card-foot"><span className={"catalog-status availability-" + availabilityFor(item).toLowerCase().replace(/\s+/g, "-")}><i/>{availabilityFor(item)} · {item.status}</span><span>{item.format}</span></div>
               {item.runtime && <Link className="catalog-download" to={item.runtime}>Open OS workspace <b>↗</b></Link>}{item.readUrl && <Link className="catalog-download" to={item.readUrl}>Read online <b>↗</b></Link>}{item.download ? <a className="catalog-download" href={item.download} download={item.download.endsWith(".zip") ? true : undefined} target={item.download.endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{item.downloadLabel ?? "Open collection"}<b>↗</b></a> : !item.readUrl && <span className="catalog-pending">Catalog listing in preparation <b>↗</b></span>}
             </div>
           </article>)}
-          {visible.length === 0 && <p className="catalog-empty">No collection matches that search. Try another title or category.</p>}
+          {visible.length === 0 && <p className="catalog-empty">No collection matches those filters. Try another title, category, or availability state.</p>}
         </div>
       </section>
 

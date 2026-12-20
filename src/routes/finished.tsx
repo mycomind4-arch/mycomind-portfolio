@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { projects, slugFor } from "../data/projects";
+import { projects, slugFor, lifecycleFor, accessFor } from "../data/projects";
 
 export const Route = createFileRoute("/finished")({
   head: () => ({ meta: [
@@ -31,7 +31,7 @@ const products = [
 function FinishedPage() {
   const [shelf, setShelf] = useState<Shelf>("All");
   const [query, setQuery] = useState("");
-  const liveApps = projects.filter((project) => /LIVE/.test(project.status) && project.deployment);
+  const liveApps = projects.filter((project) => lifecycleFor(project) === "Live" && accessFor(project) === "Public" && project.deployment);
   const counts = { Apps: liveApps.length, Books: books.length, "Digital products": products.length };
   const visibleApps = useMemo(() => liveApps.filter((item) => !query || [item.name, item.description, item.category].join(" ").toLowerCase().includes(query.toLowerCase())), [query]);
   const visibleBooks = useMemo(() => books.filter((item) => !query || [item.title, item.detail].join(" ").toLowerCase().includes(query.toLowerCase())), [query]);
@@ -45,7 +45,7 @@ function FinishedPage() {
     <section className="finished-hero">
       <p className="finished-eyebrow">THE COMMERCIAL COLLECTION / 01</p>
       <h1>Finished work.<br/><em>Ready for the world.</em></h1>
-      <p>A focused shelf for completed software with verified live destinations, readable books, and downloadable digital products. This is the work that has moved beyond the idea stage.</p>
+      <p>A focused shelf for publicly accessible live software, readable books, and downloadable digital products. Private demos and unfinished projects stay in the full archive with their status clearly labeled.</p>
       <a href="#finished-shelf" className="finished-cta">Explore finished work <span>↘</span></a>
       <div className="finished-stats">
         <div><strong>{counts.Apps.toString().padStart(2, "0")}</strong><span>LIVE APP DESTINATIONS</span></div>

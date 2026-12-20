@@ -9,6 +9,29 @@ test("portfolio renders its server-rendered home page", async ({ page }) => {
   await expect(page.getByText(/Showing \d+ of \d+ projects/)).toBeVisible();
 });
 
+test("featured project experiences alternate real screenshots and show honest access paths", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator(".featured-row");
+  await expect(rows).toHaveCount(6);
+  await expect(rows.nth(0)).not.toHaveClass(/is-reversed/);
+  await expect(rows.nth(1)).toHaveClass(/is-reversed/);
+  await expect(rows.nth(2)).not.toHaveClass(/is-reversed/);
+  const myco = rows.filter({ has: page.getByRole("heading", { name: "MycoMind." }) });
+  await expect(myco.getByRole("img", { name: "MycoMind application screenshot" })).toHaveAttribute("src", "/screenshots/mycomind.png");
+  await expect(myco.getByText("Local · Local only")).toBeVisible();
+  await expect(myco.getByRole("link", { name: "Explore project dossier" })).toHaveAttribute("href", "/projects/mycomind");
+  await expect(myco.getByRole("link", { name: "Open live app" })).toHaveCount(0);
+  const quote = rows.filter({ has: page.getByRole("heading", { name: "QuoteCheck." }) });
+  await expect(quote.getByRole("link", { name: "Open live app" })).toHaveAttribute("href", "https://quotecheck.mycomind4.workers.dev/");
+  const permit = rows.filter({ has: page.getByRole("heading", { name: "PermitSignal." }) });
+  await expect(permit.getByRole("link", { name: "Open live app" })).toHaveCount(0);
+  await expect(permit).toContainText("Disabled · Not published");
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
 test("portfolio search filters projects and displays the real screenshot", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-app-ready", "true");
@@ -124,6 +147,13 @@ test("publishing catalog presents books, prompt systems, and downloadable PDF pr
   await expect(page.getByRole("heading", { name: "The AI IP Holding Company" })).toBeVisible();
   await expect(page.getByText(/54 Reedsy manuscripts/i)).toBeVisible();
   await expect(page.getByRole("link", { name: /Read online/i }).first()).toBeVisible();
+  await page.locator(".catalog-filters").getByRole("button", { name: "All collections", exact: true }).click();
+  await page.getByRole("button", { name: "Available now", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "The Aetherforge" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI Wealth Optimization Engine" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Source inventory", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "AI Wealth Optimization Engine" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Aetherforge" })).toHaveCount(0);
 });
 
 
@@ -137,6 +167,7 @@ test("finished collection separates live apps, readable books, and downloadable 
   await expect(page.getByRole("link", { name: "Open app ↗" }).first()).toHaveAttribute("href", /https:\/\//);
   await expect(page.getByRole("link", { name: "Read online ↗" }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Download product ↗" }).first()).toHaveAttribute("download", "");
+  await expect(page.getByRole("heading", { name: "SENTINEL" })).toHaveCount(0);
   await page.getByRole("button", { name: "Books", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Books & reading editions" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Live applications" })).toHaveCount(0);
@@ -191,14 +222,36 @@ test("project screenshots open in an accessible full-size viewer and close with 
   await expect(viewer).toHaveCount(0);
 });
 
+test("flagship project workflow guides are interactive and clearly labeled as explanations", async ({ page }) => {
+  const slugs = ["mycomind", "quotecheck", "fairprocess", "mail-a-pdf", "permitsignal", "accessforge"];
+  for (const slug of slugs) {
+    await page.goto("/projects/" + slug);
+    const guide = page.getByRole("region", { name: "How the workflow fits together." });
+    await expect(guide).toBeVisible();
+    await expect(guide).toContainText("not a live interactive demo");
+    const steps = guide.getByRole("group", { name: "Workflow steps" });
+    await expect(steps.getByRole("button")).toHaveCount(3);
+    await steps.getByRole("button").nth(1).click();
+    await expect(steps.getByRole("button").nth(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(guide.locator(".workflow-step-detail")).toContainText("STEP 02 / 03");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
+});
+
 test("flagship project pages present substantive case studies and honest readiness boundaries", async ({ page }) => {
   const cases = [
-    { slug: "mycomind", heading: "From problem to working system.", capability: "Agent runtime with Git checkpoints", boundary: "local application, not a public hosted service" },
-    { slug: "quotecheck", heading: "From problem to working system.", capability: "Browser-local PDF extraction and OCR", boundary: "AI review is disabled in the standard workflow" },
-    { slug: "fairprocess", heading: "From problem to working system.", capability: "Timeline generation and discrepancy detection", boundary: "Detailed runtime, data-source coverage, production validation" },
-    { slug: "mail-a-pdf", heading: "From problem to working system.", capability: "Local PDF rendering and document viewing", boundary: "Physical mailing, payment, and delivery are not claimed" },
-    { slug: "sentinel", heading: "From problem to working system.", capability: "A Python analysis engine available for local execution", boundary: "do not run a live monitoring feed" },
-    { slug: "mycocommander", heading: "From problem to working system.", capability: "An append-only JSONL audit trail", boundary: "they do not execute the proposed operation" },
+    { slug: "mycomind", heading: "Problem, design, and evidence.", capability: "Git checkpoints, and guarded rollback", boundary: "local application, not a public hosted service", evidence: "Architecture and system boundaries" },
+    { slug: "quotecheck", heading: "Problem, design, and evidence.", capability: "Browser-local PDF extraction and OCR", boundary: "AI review is disabled in the standard workflow" },
+    { slug: "fairprocess", heading: "Problem, design, and evidence.", capability: "Timeline generation and discrepancy detection", boundary: "Detailed runtime, data-source coverage, production validation" },
+    { slug: "mail-a-pdf", heading: "Problem, design, and evidence.", capability: "Local PDF rendering and document viewing", boundary: "Physical mailing, payment, and delivery are not claimed" },
+    { slug: "sentinel", heading: "Problem, design, and evidence.", capability: "A Python analysis engine available for local execution", boundary: "do not run a live monitoring feed" },
+    { slug: "mycocommander", heading: "Problem, design, and evidence.", capability: "An append-only JSONL audit trail", boundary: "they do not execute the proposed operation" },
+    { slug: "permitsignal", heading: "Problem, design, and evidence.", capability: "A Humboldt County Accela connector", boundary: "no recurring scrape schedule is enabled", evidence: "Accela connector tests" },
+    { slug: "trusttrace", heading: "Problem, design, and evidence.", capability: "Isolated Playwright browser inspection", boundary: "cannot guarantee that a site or message is safe or fraudulent", evidence: "URL and request-boundary tests" },
+    { slug: "trusteebridge", heading: "Problem, design, and evidence.", capability: "Versioned JSON export and import", boundary: "must not be used for real trust, beneficiary, financial, or identity records", evidence: "Modular architecture and contracts" },
+    { slug: "parcelproof", heading: "Problem, design, and evidence.", capability: "Ten categories spanning identity, ownership, legal description", boundary: "does not automatically collect records", evidence: "Official Humboldt research starting points" },
+    { slug: "accessforge", heading: "Problem, design, and evidence.", capability: "Auditing of PDF, DOCX, PPTX, and XLSX documents", boundary: "not a legal opinion, WCAG certification", evidence: "Core scoring and conformance tests" },
   ];
   for (const item of cases) {
     await page.goto("/projects/" + item.slug);
@@ -207,8 +260,24 @@ test("flagship project pages present substantive case studies and honest readine
     await expect(section.getByRole("heading", { name: item.heading })).toBeVisible();
     await expect(section.getByText(item.capability, { exact: false })).toBeVisible();
     await expect(section.getByText(item.boundary, { exact: false })).toBeVisible();
+    if (item.evidence) {
+      await expect(section.getByRole("link", { name: new RegExp(item.evidence) })).toHaveAttribute("href", /github\.com\/mycomind4-arch\/.+\/blob\/main\//);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(mobileWidth, `mobile overflow on ${item.slug}`).toBeLessThanOrEqual(390);
   }
+  await page.goto("/projects/sentinel");
+  await expect(page.getByText(/Access: Access controlled/)).toBeVisible();
+  await expect(page.getByText("Open access-controlled demo", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open access-controlled demo/ }).first()).toHaveAttribute("href", "https://sentinel-counterintel.mycomind4.workers.dev/");
+  await expect(page.getByText("Protected demo listed", { exact: true })).toBeVisible();
+  await expect(page.getByText("Explore the live app", { exact: false })).toHaveCount(0);
+  await page.goto("/projects/quotecheck");
+  const record = page.getByRole("region", { name: "What is available right now." });
+  await expect(record).toBeVisible();
+  await expect(record).toContainText("Public");
+  await expect(record).toContainText("GitHub repository linked");
+  await expect(record).toContainText("Public deployment listed");
+  await expect(record).toContainText("Application screenshot available");
 });
