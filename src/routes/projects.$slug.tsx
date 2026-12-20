@@ -106,6 +106,23 @@ const caseStudies: Record<string, {
     ],
     boundaries: "The current milestone does not execute shell commands, write or delete workspace files, install packages, push Git, or deploy projects. Approval decisions are recorded for audit; they do not execute the proposed operation. MycoMind-owned remote pairing and controlled command execution remain roadmap items.",
   },
+  civicsignal: {
+    challenge: "Government activity and public spending information is spread across separate official sources. Researchers need a practical way to discover relevant records while retaining a clear path back to the source.",
+    approach: "Bring recent Federal Register documents and federal contract-award activity into one source-linked workspace. Keep API requests server-side and distinguish implemented connectors from those awaiting credentials.",
+    capabilities: [
+      "Recent Federal Register document discovery",
+      "Recent federal contract-award activity from USAspending.gov",
+      "Source links retained alongside returned records",
+      "Server-side API requests",
+      "Congress.gov connector implemented but disabled until its private API key is configured",
+    ],
+    boundaries: "The current feed is not a persistent archive. Scheduled ingestion, caching, deduplication, authentication, database-backed history, and a comprehensive 50-state/local-government index are not yet implemented. The repository is private and the application has no verified public deployment. Treat the workspace as source discovery and research support, not as an automated investigative conclusion engine.",
+    evidence: [
+      { label: "Project scope and current implementation", path: "README.md" },
+      { label: "Application configuration", path: "src/app-config.ts" },
+      { label: "Government data functions", path: "src/data/government-data.functions.ts" },
+    ],
+  },
   permitsignal: {
     challenge: "Municipal permit, planning, bid, and development information is scattered across portals and documents. Contractors need a way to identify potentially relevant work while retaining the source evidence needed to verify each lead.",
     approach: "Build a repeatable ingestion pipeline that fetches authorized public sources, detects document changes, extracts structured signals, and stores each opportunity with source URLs, excerpts, document hashes, matched terms, and a rule-based relevance score.",

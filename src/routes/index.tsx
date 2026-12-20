@@ -351,7 +351,7 @@ function PortfolioPage() {
         <div className="atlas-project-grid">
           {visibleProjects.map((project, index) => <article className={`atlas-project-card project-${project.accent}`} key={project.name}>
             <a className="atlas-project-image" href={`/projects/${slugFor(project)}`} aria-label={`Open ${project.name} project page`}>
-              {project.screenshot ? <img src={project.screenshot} alt={`${project.name} application screenshot`} loading="lazy" /> : <div className="atlas-image-placeholder"><span>M.</span></div>}
+              {project.screenshot ? <img src={project.screenshot} alt={`${project.name} application screenshot`} loading="lazy" /> : <div className="atlas-image-placeholder"><span>{project.name === "CivicSignal" ? "CS" : "M."}</span></div>}
               <span className="atlas-image-index">{String(index + 1).padStart(2, "0")} / {String(visibleProjects.length).padStart(2, "0")}</span>
               <span className="atlas-image-open">↗</span>
             </a>
