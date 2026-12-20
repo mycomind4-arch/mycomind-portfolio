@@ -16,6 +16,7 @@ import { Route as FoundationsRouteImport } from './routes/foundations'
 import { Route as LegalWorkbenchRouteImport } from './routes/legal-workbench'
 import { Route as PdfRouteImport } from './routes/pdf'
 import { Route as OsIndexRouteImport } from './routes/os.index'
+import { Route as OsSlugRouteImport } from './routes/os.$slug'
 import { Route as OsRuthlessProblemSolverRouteImport } from './routes/os.ruthless-problem-solver'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as ReadSlugRouteImport } from './routes/read.$slug'
@@ -55,6 +56,11 @@ const OsIndexRoute = OsIndexRouteImport.update({
   path: '/os/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OsSlugRoute = OsSlugRouteImport.update({
+  id: '/os/$slug',
+  path: '/os/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OsRuthlessProblemSolverRoute = OsRuthlessProblemSolverRouteImport.update({
   id: '/os/ruthless-problem-solver',
   path: '/os/ruthless-problem-solver',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
+  '/os/$slug': typeof OsSlugRoute
   '/os/ruthless-problem-solver': typeof OsRuthlessProblemSolverRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
+  '/os/$slug': typeof OsSlugRoute
   '/os/ruthless-problem-solver': typeof OsRuthlessProblemSolverRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/foundations': typeof FoundationsRoute
   '/legal-workbench': typeof LegalWorkbenchRoute
   '/pdf': typeof PdfRoute
+  '/os/$slug': typeof OsSlugRoute
   '/os/ruthless-problem-solver': typeof OsRuthlessProblemSolverRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/read/$slug': typeof ReadSlugRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
+    | '/os/$slug'
     | '/os/ruthless-problem-solver'
     | '/projects/$slug'
     | '/read/$slug'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
+    | '/os/$slug'
     | '/os/ruthless-problem-solver'
     | '/projects/$slug'
     | '/read/$slug'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/foundations'
     | '/legal-workbench'
     | '/pdf'
+    | '/os/$slug'
     | '/os/ruthless-problem-solver'
     | '/projects/$slug'
     | '/read/$slug'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   FoundationsRoute: typeof FoundationsRoute
   LegalWorkbenchRoute: typeof LegalWorkbenchRoute
   PdfRoute: typeof PdfRoute
+  OsSlugRoute: typeof OsSlugRoute
   OsRuthlessProblemSolverRoute: typeof OsRuthlessProblemSolverRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ReadSlugRoute: typeof ReadSlugRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/os/$slug': {
+      id: '/os/$slug'
+      path: '/os/$slug'
+      fullPath: '/os/$slug'
+      preLoaderRoute: typeof OsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/os/ruthless-problem-solver': {
       id: '/os/ruthless-problem-solver'
       path: '/os/ruthless-problem-solver'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoundationsRoute: FoundationsRoute,
   LegalWorkbenchRoute: LegalWorkbenchRoute,
   PdfRoute: PdfRoute,
+  OsSlugRoute: OsSlugRoute,
   OsRuthlessProblemSolverRoute: OsRuthlessProblemSolverRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ReadSlugRoute: ReadSlugRoute,

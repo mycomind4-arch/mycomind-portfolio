@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("portfolio renders its server-rendered home page", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("MycoMind — Independent Software, AI Tools & Digital Products");
-  await expect(page.getByRole("heading", { name: "Build beyond the obvious." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Independent software. Built as systems." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Work in motion." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Explore the collection." })).toBeVisible();
   await expect(page.getByText(/Showing \d+ of \d+ projects/)).toBeVisible();

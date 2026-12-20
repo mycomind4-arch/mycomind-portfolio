@@ -840,3 +840,93 @@ body{background:var(--universe-ink)}
 .workflow-step-detail p{max-width:650px;margin:0;color:#a19bad;font-size:11px;line-height:1.85}
 .workflow-step-list button:focus-visible{outline:2px solid #b69af2;outline-offset:3px}
 @media(max-width:700px){.workflow-guide{margin-bottom:52px;padding:23px 0}.workflow-guide-heading{align-items:flex-start;flex-direction:column;gap:9px}.workflow-guide-body{grid-template-columns:1fr;gap:10px}.workflow-step-list{grid-template-columns:1fr;gap:6px}.workflow-step-detail{min-height:0;padding:19px}.workflow-step-detail h3{font-size:23px}}
+
+/* Editorial spotlight and architecture index */
+.spotlight-band,.capability-band{max-width:1440px;margin:0 auto;padding:clamp(28px,5vw,76px) clamp(20px,5vw,76px);border-top:1px solid rgba(190,174,255,.16)}
+.spotlight-band{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,5vw,72px);background:radial-gradient(ellipse at 80% 30%,rgba(112,78,205,.14),transparent 60%)}
+.spotlight-copy h2,.capability-heading h2{font-size:clamp(34px,5vw,70px);letter-spacing:-.065em;line-height:1.05;margin:14px 0;color:#f1edf9}
+.spotlight-copy h2 span,.capability-heading h2 span{color:#b39af5}
+.spotlight-copy>p:not(.eyebrow),.capability-heading>p:not(.eyebrow){color:#b5afc5;line-height:1.7;font-size:15px;max-width:520px}
+.spotlight-copy .atlas-primary-link{display:inline-flex;margin-top:16px}
+.spotlight-screen{display:block;position:relative;overflow:hidden;border:1px solid rgba(182,157,245,.35);border-radius:12px;background:#10101b;box-shadow:0 20px 60px #0006;text-decoration:none}
+.spotlight-screen img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.spotlight-screen span{display:block;padding:10px 15px;color:#b5a7d5;font:10px ui-monospace,monospace;letter-spacing:.12em}
+.capability-heading{margin-bottom:25px}
+.capability-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.capability-links a{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid rgba(190,174,255,.2);border-radius:10px;background:linear-gradient(145deg,#ffffff09,#9b78ff0b);text-decoration:none;color:#f1edf9}
+.capability-links a:hover{border-color:#a88be8;background:#a88be818}
+.capability-links a span{font:10px ui-monospace,monospace;letter-spacing:.12em;color:#a99bc5}
+.capability-links a strong{font-size:20px;font-weight:500}
+.capability-links a i{position:absolute;right:18px;bottom:20px;font-style:normal;color:#bda6f5}
+@media(max-width:760px){.spotlight-band,.capability-links{grid-template-columns:1fr}.spotlight-band{gap:20px}.capability-links a{padding:17px}}
+
+/* Dedicated OS catalog detail pages and persistent system navigation */
+.os-detail-layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1600px;margin:0 auto;min-height:calc(100vh - 72px)}
+.os-detail-sidebar{position:sticky;top:0;height:calc(100vh - 1px);overflow:auto;padding:26px 16px 30px;border-right:1px solid rgba(255,255,255,.09);background:rgba(8,8,14,.72)}
+.os-detail-sidehead{display:grid;gap:8px;padding:4px 10px 22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.os-detail-sidehead span,.os-detail-sidehead small{color:#827a92;font:8px ui-monospace,monospace;letter-spacing:.13em}
+.os-detail-sidehead strong{color:#e8e1f5;font:11px ui-monospace,monospace;letter-spacing:.16em}
+.os-detail-sidehead small{letter-spacing:.04em}
+.os-detail-all{display:block;padding:16px 10px 12px;color:#bda7eb;text-decoration:none;font-size:10px}
+.os-detail-menu{display:grid;gap:3px}
+.os-detail-menu a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid transparent;border-radius:5px;color:#a7a0b3;text-decoration:none;font-size:10px;line-height:1.45;transition:background .18s,border-color .18s,color .18s}
+.os-detail-menu a i{flex:none;color:#746b84;font-size:8px;font-style:normal}
+.os-detail-menu a:hover,.os-detail-menu a.active{border-color:rgba(181,151,245,.24);background:rgba(151,119,220,.11);color:#f1eaff}
+.os-detail-menu a.active i{color:#b99af1}
+.os-detail-content{min-width:0;max-width:1120px;padding:clamp(30px,5vw,70px) clamp(22px,5vw,72px) 50px}
+.os-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:22px 0 30px}
+.os-detail-heading h1{max-width:780px;margin:0;color:#f2edf9;font:400 clamp(38px,5vw,66px)/1.05 Georgia,serif;letter-spacing:-.055em}
+.os-detail-heading p{max-width:680px;color:#aaa3b5;font-size:13px;line-height:1.8}
+.os-detail-status{flex:none;padding:8px 10px;border:1px solid rgba(196,163,103,.3);color:#d8bd91;font:8px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.os-detail-status.ready{border-color:rgba(121,190,149,.3);color:#9bd0ad}
+.os-detail-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 42px}
+.os-detail-metrics>div{min-width:0;padding:14px;border:1px solid rgba(190,174,255,.13);background:rgba(255,255,255,.025)}
+.os-detail-metrics span,.os-source-card>span{display:block;margin-bottom:9px;color:#898196;font:8px ui-monospace,monospace;letter-spacing:.1em}
+.os-detail-metrics strong{display:block;color:#ddd5e9;font-size:11px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.os-detail-section{padding:28px 0;border-top:1px solid rgba(255,255,255,.09)}
+.os-detail-section h2{margin:9px 0 12px;color:#eee8f6;font:400 29px Georgia,serif;letter-spacing:-.04em}
+.os-detail-section>p:not(.os-section-label){max-width:760px;color:#aaa3b5;font-size:11px;line-height:1.85}
+.os-detail-list{display:grid;gap:9px;padding:0;margin:20px 0 0;list-style:none}
+.os-detail-list li{position:relative;padding:11px 13px 11px 30px;border:1px solid rgba(190,174,255,.1);background:rgba(255,255,255,.018);color:#c6bfce;font-size:10px;line-height:1.7}
+.os-detail-list li:before{content:"↗";position:absolute;left:12px;color:#b49add}
+.os-detail-list.blockers li:before{content:"○";color:#d2ad75}
+.os-detail-muted{color:#81798c!important;font-size:10px!important}
+.os-source-card{display:grid;gap:9px;max-width:760px;padding:17px;border:1px solid rgba(190,174,255,.13);background:rgba(255,255,255,.025)}
+.os-source-card strong{color:#c9c1d4;font-size:11px;font-weight:500;line-height:1.7;overflow-wrap:anywhere}
+.os-source-card a,.os-detail-actions>a:not(.os-detail-primary){color:#bba4eb;font-size:10px;text-decoration:none}
+.os-detail-safety{max-width:760px;margin-top:18px;padding:14px 16px;border-left:2px solid rgba(196,163,103,.55);background:rgba(196,163,103,.045)}
+.os-detail-safety strong{color:#d7bd98;font-size:10px}
+.os-detail-safety p{margin:7px 0 0;color:#aaa092;font-size:10px;line-height:1.75}
+.os-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding:25px 0 45px}
+.os-detail-primary{padding:12px 16px;border:1px solid rgba(181,151,245,.42);background:rgba(151,119,220,.13);color:#e7dcfa;text-decoration:none;font-size:10px}
+.os-detail-disabled{color:#81798c;font-size:10px}
+@media(max-width:900px){.os-detail-layout{grid-template-columns:220px minmax(0,1fr)}.os-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.os-detail-layout{display:block}.os-detail-sidebar{position:relative;height:auto;max-height:250px;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}.os-detail-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.os-detail-heading{display:block}.os-detail-status{display:inline-block;margin-top:10px}.os-detail-content{padding-top:30px}.os-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Embedded source-preserving OS product dossiers */
+.os-dossier-actions{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 16px}
+.os-dossier-actions a{display:inline-flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(181,151,245,.34);border-radius:5px;background:rgba(151,119,220,.09);color:#e4dafa;text-decoration:none;font-size:10px}
+.os-dossier-actions a:hover{border-color:rgba(195,168,255,.72);background:rgba(151,119,220,.16)}
+.os-dossier-viewer{display:block;width:100%;height:min(78vh,920px);min-height:540px;border:1px solid rgba(190,174,255,.17);border-radius:8px;background:#fff}
+.os-dossier-pending{max-width:760px;padding:18px 20px;border:1px solid rgba(196,163,103,.2);background:rgba(196,163,103,.035)}
+.os-dossier-pending strong{color:#d9c29e;font-size:11px;font-weight:500}
+.os-dossier-pending p{margin:8px 0 0;color:#a9a1b0;font-size:10px;line-height:1.8}
+@media(max-width:650px){.os-dossier-viewer{height:68vh;min-height:420px}}
+
+.os-dossier-index-link{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:14px;padding:15px 17px;border:1px solid rgba(181,151,245,.2);background:linear-gradient(120deg,rgba(137,107,211,.09),rgba(255,255,255,.015))}
+.os-dossier-index-link>div{display:grid;gap:5px}
+.os-dossier-index-link>div>span{color:#9f8bc6;font:8px ui-monospace,monospace;letter-spacing:.14em}
+.os-dossier-index-link>div>strong{color:#eee8f6;font-size:12px;font-weight:500}
+.os-dossier-index-link>div>small{color:#928a9f;font-size:9px;line-height:1.5}
+.os-dossier-index-link>a{color:#c6b1ef;font-size:10px;text-decoration:none;white-space:nowrap}
+.os-dossier-index-link>a:hover{text-decoration:underline}
+\n
+.os-dossier-companion,.os-dossier-source-files{margin:18px 0;padding:15px 16px;border:1px solid rgba(164,145,235,.2);border-radius:12px;background:rgba(20,20,39,.42)}
+.os-dossier-companion>span,.os-dossier-source-files>span{display:block;color:#a99be4;font-size:10px;font-weight:700;letter-spacing:.13em;margin-bottom:8px}
+.os-dossier-companion p{margin:0 0 10px;color:var(--muted,#aeb1c2);font-size:13px;line-height:1.55}
+.os-dossier-resource-actions,.os-dossier-source-files li>div{display:flex;gap:16px;flex-wrap:wrap}
+.os-dossier-resource-actions a,.os-dossier-source-files a{color:#c9bdff;font-size:12px;text-decoration:none}
+.os-dossier-source-files ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.os-dossier-source-files li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid rgba(164,145,235,.12)}
+.os-dossier-source-files li strong{font-size:12px;font-weight:500;color:#e0e1eb}
+@media(max-width:600px){.os-dossier-source-files li{align-items:flex-start;flex-direction:column}}

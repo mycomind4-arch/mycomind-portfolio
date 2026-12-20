@@ -202,6 +202,7 @@ function PortfolioPage() {
           <a href="#work">The work</a>
           <a href="/finished">Finished & monetized</a>
           <a href="/collections">Books & products</a>
+          <a href="/os">OS Systems</a>
           <button className="palette-trigger" type="button" onClick={() => setPaletteOpen(true)}><span>⌕</span> Find anything <kbd>⌘ K</kbd></button>
         </nav>
       </header>
@@ -212,6 +213,8 @@ function PortfolioPage() {
         <a href="#work" aria-label="Projects"><span>▦</span><b>All projects</b></a>
         <a href="/finished" aria-label="Finished and monetized work"><span>✦</span><b>Finished & monetized</b></a>
         <a href="/collections" aria-label="Books and products"><span>▤</span><b>Books & products</b></a>
+        <a href="/os" aria-label="OS Systems"><span>⌘</span><b>OS Systems</b></a>
+        <a href="#capabilities" aria-label="Capabilities"><span>◇</span><b>Capabilities</b></a>
         <a href="#about" aria-label="About"><span>◈</span><b>About</b></a>
         <a href="#youtube" aria-label="Humstatic Soundscapes"><span>♫</span><b>Soundscapes</b></a>
         <a href="#contact" aria-label="Contact"><span>↗</span><b>Contact</b></a>
@@ -222,13 +225,13 @@ function PortfolioPage() {
         <div className="atlas-hero-grid" aria-hidden="true" />
         <div className="hero-copy atlas-hero-copy" data-reveal>
           <p className="eyebrow"><span className="eyebrow-dot" /> AN INDEPENDENT DIGITAL WORKSHOP <span className="eyebrow-year">EST. 2026</span></p>
-          <h1>Build beyond<br /><span>the obvious.</span></h1>
-          <p className="hero-intro">A living collection of ideas turned into software. Explore the systems, experiments, and tools taking shape inside the MycoMind workshop.</p>
+          <h1>Independent software.<br /><span>Built as systems.</span></h1>
+          <p className="hero-intro">Explore the MycoMind workshop: AI workspaces, document intelligence, civic research, publishing tools, and the reusable engines behind them.</p>
           <div className="hero-actions">
-            <a className="atlas-primary-link" href="#atlas">Enter the project atlas <span>↘</span></a>
+            <a className="atlas-primary-link" href="#atlas">Explore the project atlas <span>↘</span></a>
             <a className="hero-secondary-link" href="#work">Browse all {projects.length} projects <span>↗</span></a>
           </div>
-          <div className="hero-proof"><span><i /> BUILT INDEPENDENTLY</span><span>IDEAS → WORKING SYSTEMS</span></div>
+          <div className="hero-proof"><span><i /> BUILT INDEPENDENTLY</span><span>SOFTWARE / AI / DIGITAL PRODUCTS</span></div>
         </div>
 
         <div className="hero-art atlas-art" id="atlas" aria-label="Interactive project atlas">
@@ -278,6 +281,19 @@ function PortfolioPage() {
           </div>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE THE WORK</span><span>MYCOMIND PROJECT ATLAS <i /> 40° 52' N / 124° 05' W</span></div>
+      </section>
+
+      <section className="spotlight-band" aria-label="Featured project spotlight">
+        <div className="spotlight-copy">
+          <p className="eyebrow">PROJECT SPOTLIGHT / 01</p>
+          <h2>Inside MycoMind<span>.</span></h2>
+          <p>A private, local-first AI workspace that brings project memory, approved file access, and specialist planning into one conversation.</p>
+          <a className="atlas-primary-link" href="/projects/mycomind">Explore the workspace <span>↗</span></a>
+        </div>
+        <a className="spotlight-screen" href="/projects/mycomind" aria-label="Explore MycoMind project">
+          <img src="/screenshots/mycomind.png" alt="MycoMind local application screenshot" />
+          <span>APPLICATION CAPTURE / MYCOMIND</span>
+        </a>
       </section>
 
       <section className="portfolio-signal atlas-signal" aria-label="Portfolio at a glance">
@@ -359,6 +375,19 @@ function PortfolioPage() {
             </div>
           </article>)}
           {visibleProjects.length === 0 && <p className="empty-results">No projects match that search. Try another term or choose All work.</p>}
+        </div>
+      </section>
+
+      <section className="capability-band" id="capabilities">
+        <div className="capability-heading">
+          <p className="eyebrow">SYSTEMS / BEHIND THE WORK</p>
+          <h2>Built to be reused<span>.</span></h2>
+          <p>Explore the foundations and product collections behind the individual projects.</p>
+        </div>
+        <div className="capability-links">
+          <a href="/foundations"><span>01 / ARCHITECTURE</span><strong>Shared foundations</strong><i>↗</i></a>
+          <a href="/collections"><span>02 / PUBLISHING</span><strong>Books &amp; products</strong><i>↗</i></a>
+          <a href="/finished"><span>03 / RELEASES</span><strong>Finished work</strong><i>↗</i></a>
         </div>
       </section>
 
