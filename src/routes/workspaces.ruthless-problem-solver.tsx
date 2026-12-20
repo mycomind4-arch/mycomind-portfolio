@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ruthlessProblemSolver } from "../os/systems/ruthless-problem-solver";
 
-export const Route = createFileRoute("/os/ruthless-problem-solver")({
+export const Route = createFileRoute("/workspaces/ruthless-problem-solver")({
   head: () => ({
     meta: [
       { title: "Ruthless Problem Solver | MycoMind OS Workspace" },
