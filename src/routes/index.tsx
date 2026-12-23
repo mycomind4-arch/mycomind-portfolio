@@ -296,6 +296,19 @@ function PortfolioPage() {
         </a>
       </section>
 
+      <section className="spotlight-band book-spotlight" aria-label="Featured book spotlight">
+        <div className="spotlight-copy">
+          <p className="eyebrow">PUBLISHING SPOTLIGHT / 02</p>
+          <h2>Unveiling ESPTech<span>.</span></h2>
+          <p>Shane Churchill’s 202-page exploration of ESP technology, presented in two preserved editions: a reader-friendly PDF and a print-ready edition.</p>
+          <a className="atlas-primary-link" href="/read/unveiling-esptech">Open the book &amp; read online <span>↗</span></a>
+        </div>
+        <a className="spotlight-screen" href="/read/unveiling-esptech" aria-label="Read Unveiling ESPTech">
+          <img src="/catalog/books/covers/esptech.svg" alt="Unveiling ESPTech book cover by Shane Churchill" />
+          <span>BOOK COVER / 202 PAGES / TWO PDF EDITIONS</span>
+        </a>
+      </section>
+
       <section className="portfolio-signal atlas-signal" aria-label="Portfolio at a glance">
         <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>PROJECTS & EXPERIMENTS</span></div>
         <div><strong>{String(liveProjects).padStart(2, "0")}</strong><span>LISTED WITH LIVE DEPLOYMENTS</span></div>

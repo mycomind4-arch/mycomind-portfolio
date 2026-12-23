@@ -851,6 +851,10 @@ body{background:var(--universe-ink)}
 .spotlight-screen{display:block;position:relative;overflow:hidden;border:1px solid rgba(182,157,245,.35);border-radius:12px;background:#10101b;box-shadow:0 20px 60px #0006;text-decoration:none}
 .spotlight-screen img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .spotlight-screen span{display:block;padding:10px 15px;color:#b5a7d5;font:10px ui-monospace,monospace;letter-spacing:.12em}
+.book-spotlight{background:radial-gradient(ellipse at 80% 30%,rgba(18,151,219,.16),transparent 62%)}
+.book-spotlight .spotlight-screen{background:#030d1b}
+.book-spotlight .spotlight-screen img{object-fit:contain;object-position:center;background:radial-gradient(ellipse at center,rgba(14,90,145,.18),#030d1b 72%)}
+.book-spotlight .spotlight-copy h2 span{color:#5bc8f2}
 .capability-heading{margin-bottom:25px}
 .capability-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .capability-links a{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid rgba(190,174,255,.2);border-radius:10px;background:linear-gradient(145deg,#ffffff09,#9b78ff0b);text-decoration:none;color:#f1edf9}
