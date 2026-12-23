@@ -15,7 +15,7 @@ type Shelf = "All" | "Apps" | "Books" | "Digital products";
 const books = [
   { title: "Unveiling ESPTech", detail: "202-page nonfiction book · two preserved editions", href: "/read/unveiling-esptech", status: "Reading edition available" },
   { title: "The Aetherforge", detail: "Creative manuscript · four preserved editions", href: "/read/aetherforge", status: "Reading edition available" },
-  { title: "How to Become an Icelandic Warlock in 30 Days", detail: "85-page expanded creative reference", href: "/read/how-to-become-an-icelandic-warlock-in-30-days", status: "Reading edition available" },
+  { title: "How to Become an Icelandic Warlock in 30 Days", detail: "154-page expanded guide to Icelandic magic, runes, galdr and seiðr · PDF edition", href: "/read/how-to-become-an-icelandic-warlock-in-30-days", status: "Reading edition available" },
   { title: "The Threshold of Conscious Evolution", detail: "Book · PDF reading edition", href: "/read/the-threshold-of-conscious-evolution", status: "Reading edition available" },
 ];
 

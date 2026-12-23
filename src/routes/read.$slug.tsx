@@ -22,7 +22,7 @@ const books = {
   },
   "how-to-become-an-icelandic-warlock-in-30-days": {
     title: "How to Become an Icelandic Warlock in 30 Days",
-    subtitle: "Ultimate expanded edition · 85 pages",
+    subtitle: "Ultimate expanded edition · 154 pages · by Jack Camel",
     file: "/catalog/books/how-to-become-an-icelandic-warlock-in-30-days.pdf",
     editions: [{ label: "Ultimate expanded edition", file: "/catalog/books/how-to-become-an-icelandic-warlock-in-30-days.pdf" }],
   },
@@ -62,7 +62,7 @@ function BookReaderPage() {
         <h1>{book.title}</h1>
         <p>{book.subtitle}</p>
         {book.editions.length > 1 && <label className="edition-picker">MANUSCRIPT EDITION <select value={edition} onChange={(event) => setEdition(event.target.value)}>{book.editions.map((item) => <option key={item.file} value={item.file}>{item.label}</option>)}</select></label>}
-        <a className="reader-download" href={edition} target="_blank" rel="noreferrer">Open PDF in new tab ↗</a>
+        <div className="reader-actions"><a className="reader-download" href={edition} target="_blank" rel="noreferrer">Open PDF in new tab ↗</a><a className="reader-download" href={edition} download>Download edition ↓</a></div>
       </section>
       <section className="book-reader-frame" aria-label={`Reading ${book.title}`}>
         <iframe key={edition} src={`${edition}#view=FitH`} title={`Read ${book.title}`} />
