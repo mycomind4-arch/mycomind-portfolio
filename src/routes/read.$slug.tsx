@@ -13,9 +13,12 @@ const books = {
   },
   "the-threshold-of-conscious-evolution": {
     title: "The Threshold of Conscious Evolution",
-    subtitle: "Standard reading edition · 200 pages",
+    subtitle: "Revised publication edition · 112 pages · by Shane Churchill",
     file: "/catalog/books/the-threshold-of-conscious-evolution.pdf",
-    editions: [{ label: "Reading edition", file: "/catalog/books/the-threshold-of-conscious-evolution.pdf" }],
+    editions: [
+      { label: "Revised publication edition · 112 pages", file: "/catalog/books/the-threshold-of-conscious-evolution.pdf" },
+      { label: "Original reading edition · 200 pages", file: "/catalog/books/the-threshold-of-conscious-evolution-original-reading-edition.pdf" },
+    ],
   },
   "how-to-become-an-icelandic-warlock-in-30-days": {
     title: "How to Become an Icelandic Warlock in 30 Days",
