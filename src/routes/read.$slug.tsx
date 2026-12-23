@@ -23,8 +23,8 @@ const books = {
   "how-to-become-an-icelandic-warlock-in-30-days": {
     title: "How to Become an Icelandic Warlock in 30 Days",
     subtitle: "Ultimate expanded edition · 154 pages · by Jack Camel",
-    file: "/catalog/books/how-to-become-an-icelandic-warlock-in-30-days.pdf",
-    editions: [{ label: "Ultimate expanded edition", file: "/catalog/books/how-to-become-an-icelandic-warlock-in-30-days.pdf" }],
+    file: "/catalog/books/how-to-become-an-icelandic-warlock-expanded-154p.pdf",
+    editions: [{ label: "Ultimate expanded edition", file: "/catalog/books/how-to-become-an-icelandic-warlock-expanded-154p.pdf" }],
   },
   aetherforge: {
     title: "The Aetherforge",
